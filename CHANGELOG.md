@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26: v3.2
+- Fixed the Brain's `tool_error`: Notion's plan caps SQL and rows-mode queries (shared by every app), and the panel's reads had used them up. The Brain now reads saved database views, which have no such cap, and filters the rows itself
+- Auto-refresh now runs only while the Brain is open, every 15 minutes
+- Both agents now read the Brain through views and fall back to views if a LifeOS query hits the cap
+- The connection card now shows Notion's error message next to the status code
+
 ## 2026-12-26: v3.1.1
 - Brain now spots when two Notion accounts are connected to Claude (selection_required) and explains how to pick the Outlook one, instead of showing "not connected"
 

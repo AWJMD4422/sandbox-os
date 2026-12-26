@@ -18,6 +18,10 @@ NOTION IDs (use these exactly)
 - LifeOS Projects: collection://b98089ed-8e80-4bbf-8113-f25b8e2f2717 (Project, Stage Idea/Planned/Active/Blocked/Done, Next Action, Target Date, Priority)
 - LifeOS Habits: collection://b4a4aebc-e3bc-4843-bbda-b4d7ad0cfba7 (Habit, Active, Keystone, Streak)
 
+QUERY BUDGET (Notion caps SQL and rows-mode queries on this plan, shared by every app)
+- Read the three Sandbox Brain databases with query_data_sources mode "view" and filter the rows yourself: Needs You view://4423908d-4aab-8129-839a-000c609241ea, Memory Gate view://4423908d-4aab-8154-b420-000cf27b935a, Agent Runs view://4423908d-4aab-81e7-93d1-000ca061cb16.
+- For LifeOS databases, use at most one rows-mode query per database. If a query fails with usage_limit_reached, do not retry it: fetch that database's page (Tasks https://app.notion.com/p/c7eb125a9a684971a86f2a4776846a40, Goals https://app.notion.com/p/d2a1878a7bb54b7db7742599fceadda2, Projects https://app.notion.com/p/b5c8c75f30084136a61edcc244703ae8, Habits https://app.notion.com/p/85e0ffd06dbb4d509626fb277af1effe) to get its view:// URL and read it in view mode instead.
+
 STEPS
 1. Context: read Memory Gate rows with Status Approved; treat them as what you know about him.
 2. The week (last 7 days): tasks completed vs. still open; overdue tasks; tasks sitting in Stage "Inbox" with no date (his rule: no date means undecided, and undecided is the real backlog); Active projects with an empty Next Action or a passed Target Date; goals At Risk; habit streaks.

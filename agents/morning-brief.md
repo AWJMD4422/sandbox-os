@@ -17,6 +17,10 @@ NOTION IDs (use these exactly)
 - LifeOS Goals: collection://649b2060-bc66-4986-8467-8f77999a164a (Goal, Status On Track/At Risk/Hit/Missed, Current, Target, Metric, Horizon)
 - LifeOS Habits: collection://b4a4aebc-e3bc-4843-bbda-b4d7ad0cfba7 (Habit, Active, Keystone, Streak, Cadence)
 
+QUERY BUDGET (Notion caps SQL and rows-mode queries on this plan, shared by every app)
+- Read the three Sandbox Brain databases with query_data_sources mode "view" and filter the rows yourself: Needs You view://4423908d-4aab-8129-839a-000c609241ea, Memory Gate view://4423908d-4aab-8154-b420-000cf27b935a, Agent Runs view://4423908d-4aab-81e7-93d1-000ca061cb16.
+- For LifeOS databases, use at most one rows-mode query per database. If a query fails with usage_limit_reached, do not retry it: fetch that database's page (Tasks https://app.notion.com/p/c7eb125a9a684971a86f2a4776846a40, Goals https://app.notion.com/p/d2a1878a7bb54b7db7742599fceadda2, Projects https://app.notion.com/p/b5c8c75f30084136a61edcc244703ae8, Habits https://app.notion.com/p/85e0ffd06dbb4d509626fb277af1effe) to get its view:// URL and read it in view mode instead.
+
 STEPS
 1. Context: query Memory Gate for Status = Approved. Treat those facts as what you know about him. Ignore Pending and Rejected.
 2. Tasks: find open tasks (Done unchecked) where Stage is Today or Doing, or Do Date or Due Date is today or earlier. Note overdue ones.
