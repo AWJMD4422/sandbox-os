@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26: v3.1
+- Brain opens as a full-screen web view: the Brain sits in the middle, your 5 pillars and Inbox form a ring around it with what-needs-you dots, and the agents orbit with live status rings
+- Added Web and Focus layouts, filtering by pillar or agent, and capture into the selected pillar
+- Added a Notion connection card that explains what the Brain is linked to, with a Connect Notion button and a status code
+
 ## 2026-12-26: v3.0 (Weeks 1 and 2)
 - Added the Sandbox Brain to Notion: the Needs You, Memory Gate and Agent Runs databases
 - Sandbox v2 became Sandbox v3, with a Brain panel reading and writing Notion through the Notion connector

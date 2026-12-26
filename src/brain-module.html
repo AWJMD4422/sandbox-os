@@ -1,4 +1,4 @@
-<!-- Sandbox v3 · Brain module. Inserted at the end of the body in Sandbox v2's index.html. -->
+<!-- Sandbox v3 · Brain module (v3.1 web view). Inserted at the end of the body in Sandbox v2's index.html. -->
 <style id="sbx3-css">
 #sbx3-fab{position:fixed;right:14px;bottom:66px;z-index:900;display:flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:var(--shadow-lg);font-weight:600;font-size:13.5px}
 #sbx3-fab:hover{filter:brightness(.98)}
@@ -6,15 +6,24 @@
 #sbx3-fab svg{width:18px;height:18px;color:var(--accent)}
 #sbx3-fab .n{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--danger);color:#fff;font-size:11.5px;display:inline-flex;align-items:center;justify-content:center}
 #sbx3-fab .n[data-zero="1"]{background:var(--green)}
-#sbx3{position:fixed;top:0;right:0;bottom:0;width:400px;max-width:100vw;z-index:950;background:var(--bg);border-left:1px solid var(--line);box-shadow:var(--shadow-lg);transform:translateX(105%);transition:transform .22s ease;display:flex;flex-direction:column;visibility:hidden}
-#sbx3.open{transform:none;visibility:visible}
-@media (prefers-reduced-motion:reduce){#sbx3{transition:none}}
-.sbx3-head{display:flex;align-items:center;gap:8px;padding:14px 14px 10px;border-bottom:1px solid var(--line);background:var(--side)}
+#sbx3{position:fixed;inset:0;z-index:950;background:var(--bg);display:none;flex-direction:column}
+#sbx3.open{display:flex}
+#sbx3 a.btn{color:var(--ink);text-decoration:none}
+.sbx3-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--side);flex-wrap:wrap}
 .sbx3-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.sbx3-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
 .sbx3-dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
 .sbx3-dot[data-s="ok"]{background:var(--green)}.sbx3-dot[data-s="warn"]{background:#E0A800}.sbx3-dot[data-s="err"]{background:var(--danger)}
-.sbx3-fresh{font-size:11.5px;color:var(--muted)}
-.sbx3-body{flex:1;overflow:auto;padding:12px 14px 28px;display:flex;flex-direction:column;gap:12px}
+.sbx3-seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sbx3-seg button{border:0;background:var(--surface);padding:5px 10px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.sbx3-seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.sbx3-main{flex:1;min-height:0;display:flex}
+.sbx3-web{flex:1;min-width:0;position:relative;background-color:var(--canvas);background-image:radial-gradient(var(--dot) 1.1px,transparent 1.5px);background-size:22px 22px}
+.sbx3-web svg{position:absolute;inset:0;width:100%;height:100%}
+.sbx3-side{width:400px;flex:none;border-left:1px solid var(--line);overflow:auto;padding:12px 14px 28px;display:flex;flex-direction:column;gap:12px}
+#sbx3.focus .sbx3-web{display:none}
+#sbx3.focus .sbx3-side{width:auto;flex:1;max-width:720px;margin:0 auto;border-left:0}
+@media (max-width:820px){.sbx3-main{flex-direction:column;overflow:auto}.sbx3-web{flex:none;height:48vh}.sbx3-side{width:auto;border-left:0;border-top:1px solid var(--line);overflow:visible}}
 .sbx3-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px}
 .sbx3-card h3{margin:0 0 8px;font-size:12.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px}
 .sbx3-card h3 .grow{flex:1}
@@ -26,40 +35,68 @@
 .sbx3-stat b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}
 .sbx3-stat span{font-size:11.5px;color:var(--muted)}
 .sbx3-item{display:flex;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
-.sbx3-item:first-of-type{border-top:0;padding-top:2px}
+.sbx3-item.first{border-top:0;padding-top:2px}
+.sbx3-item.hl{background:var(--accent-soft);border-radius:8px;padding-left:6px;padding-right:6px}
 .sbx3-item .m{flex:1;min-width:0}
-.sbx3-item .t{font-weight:600;line-height:1.35;word-wrap:break-word}
+.sbx3-item .t{font-weight:600;line-height:1.35;overflow-wrap:anywhere}
 .sbx3-item .w{font-size:12.5px;color:var(--muted);margin-top:2px}
 .sbx3-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
 .sbx3-tag{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--accent-soft);color:var(--ink)}
-.sbx3-tag.due{background:color-mix(in srgb,var(--danger) 14%,transparent)}
+.sbx3-tag.due{background:color-mix(in srgb,var(--danger) 16%,transparent)}
 .sbx3-acts{display:flex;flex-direction:column;gap:4px;flex:none}
 .sbx3-acts .btn{min-height:26px;padding:0 8px;font-size:12px}
 .sbx3-cap{display:flex;gap:6px;margin-top:8px}
 .sbx3-cap input{flex:1;min-width:0}
 .sbx3-empty{font-size:13px;color:var(--muted);padding:4px 0}
-.sbx3-err{font-size:12.5px;color:var(--danger);display:flex;align-items:center;gap:8px;margin:4px 0}
+.sbx3-err{font-size:12.5px;color:var(--danger);display:flex;align-items:center;gap:8px;margin:4px 0;flex-wrap:wrap}
+.sbx3-conn{border-color:color-mix(in srgb,var(--danger) 40%,var(--line))}
+.sbx3-conn ol{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.55}
+.sbx3-code{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted);margin-top:6px}
 .sbx3-agent{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px}
 .sbx3-agent .grow{flex:1}
-#sbx3-toast{position:fixed;left:50%;bottom:126px;transform:translateX(-50%);z-index:960;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}
+#sbx3-toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:960;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}
 #sbx3-toast.show{opacity:1}
+.sbx3-svg text{font-family:Inter,system-ui,sans-serif;fill:var(--ink)}
+.sbx3-svg .mut{fill:var(--muted)}
+.sbx3-svg .ring{fill:none;stroke:var(--line2);stroke-width:1;stroke-dasharray:3 6}
+.sbx3-svg .spoke{stroke:var(--line2);stroke-width:1.5}
+.sbx3-svg .flow{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 8}
+.sbx3-svg .node{cursor:pointer}
+.sbx3-svg .node:focus{outline:none}
+.sbx3-svg .node:focus-visible circle.body,.sbx3-svg .node.sel circle.body{stroke:var(--ink);stroke-width:3}
+.sbx3-svg .node:hover circle.body{filter:brightness(1.06)}
+.sbx3-svg .orbit{transform-box:view-box;transform-origin:400px 300px}
+.sbx3-svg .counter{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+  .sbx3-svg .orbit{animation:sbx3spin 140s linear infinite}
+  .sbx3-svg .counter{animation:sbx3spin 140s linear infinite reverse}
+  .sbx3-svg .flow{animation:sbx3flow 1.6s linear infinite}
+  .sbx3-svg .halo{animation:sbx3pulse 3s ease-in-out infinite}
+}
+@keyframes sbx3spin{to{transform:rotate(360deg)}}
+@keyframes sbx3flow{to{stroke-dashoffset:-24}}
+@keyframes sbx3pulse{0%,100%{opacity:.1}50%{opacity:.22}}
 </style>
 <button id="sbx3-fab" type="button" aria-controls="sbx3" aria-expanded="false" title="Open the Brain (Alt+B)">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3a3 3 0 0 0-3 3v.2A3 3 0 0 0 4 9a3 3 0 0 0 .8 2A3 3 0 0 0 4 13a3 3 0 0 0 2 2.8V16a3 3 0 0 0 3 3h0a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3z"/><path d="M15 3a3 3 0 0 1 3 3v.2A3 3 0 0 1 20 9a3 3 0 0 1-.8 2A3 3 0 0 1 20 13a3 3 0 0 1-2 2.8V16a3 3 0 0 1-3 3h0a3 3 0 0 1-3-3"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="2 3"/><circle cx="19" cy="7" r="1.6" fill="currentColor"/><circle cx="5" cy="16" r="1.6" fill="currentColor"/></svg>
   <span>Brain</span><span class="n" id="sbx3-n" data-zero="1">0</span>
 </button>
-<aside id="sbx3" aria-label="Brain" aria-hidden="true">
+<div id="sbx3" role="dialog" aria-modal="true" aria-label="Brain">
   <div class="sbx3-head">
-    <span class="sbx3-dot" id="sbx3-dot" title="Notion connection"></span>
     <h2>Brain</h2>
-    <span class="sbx3-fresh" id="sbx3-fresh"></span>
+    <span class="sbx3-chip"><span class="sbx3-dot" id="sbx3-dot"></span><span id="sbx3-chipt">Connecting…</span></span>
+    <span class="sbx3-small" id="sbx3-fresh"></span>
     <span class="grow"></span>
+    <span class="sbx3-seg" role="group" aria-label="Layout"><button type="button" id="sbx3-mweb" aria-pressed="true">Web</button><button type="button" id="sbx3-mfocus" aria-pressed="false">Focus</button></span>
     <button class="btn sm ghost" id="sbx3-ref" type="button">Refresh</button>
-    <a class="btn sm ghost" id="sbx3-nl" href="https://app.notion.com/p/4423908d4aab81acbacaf7740cf8b843" target="_blank" rel="noopener">Notion</a>
+    <a class="btn sm ghost" href="https://app.notion.com/p/4423908d4aab81acbacaf7740cf8b843" target="_blank" rel="noopener">Notion</a>
     <button class="ic" id="sbx3-x" type="button" aria-label="Close the Brain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <div class="sbx3-body" id="sbx3-body"></div>
-</aside>
+  <div class="sbx3-main">
+    <div class="sbx3-web" id="sbx3-web"></div>
+    <div class="sbx3-side" id="sbx3-side"></div>
+  </div>
+</div>
 <div id="sbx3-toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
@@ -70,37 +107,65 @@
     runs:  "collection://4423908d-4aab-8132-adc9-000bb983207d"
   };
   var NEEDS_ID = "4423908d-4aab-81ba-9a2f-000b386ffc2c";
-  var AGENTS = [
-    {name: "Morning Brief", next: "Runs daily at 6:10am"},
-    {name: "Weekly Review", next: "Runs Sundays at 5:40pm"}
+  var V3_URL = "https://claude.ai/artifact/4fZuX5KYvQYpahvWCWrSqd";
+  var PILLARS = [
+    {name: "Career", color: "#378ADD"}, {name: "Money", color: "#3B9E5A"}, {name: "Body", color: "#D9822B"},
+    {name: "People", color: "#D4537E"}, {name: "Mind", color: "#7F77DD"}, {name: "Inbox", color: "#8A8F98"}
   ];
-  var mcp = null, mcpDone = false, isOpen = false, busy = false, lastAt = 0;
-  var state = {needs: [], gate: [], runs: []}, errs = {}, loadedOnce = false;
+  var AGENTS = [
+    {name: "Morning Brief", icon: "☀", next: "Runs daily at 6:10am", live: true},
+    {name: "Weekly Review", icon: "↻", next: "Runs Sundays at 5:40pm", live: true},
+    {name: "Inbox Triage", icon: "✉", next: "Coming later", live: false}
+  ];
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var mcp = null, mcpDone = false, isOpen = false, busy = false, lastAt = 0, loadedOnce = false;
+  var state = {needs: [], gate: [], runs: []}, errs = {}, conn = {state: "connecting", code: ""};
+  var selPillar = null, selAgent = null, hlItem = null;
   var $ = function(id){ return document.getElementById(id); };
-  var fab = $("sbx3-fab"), panel = $("sbx3"), body = $("sbx3-body");
+  var fab = $("sbx3-fab"), panel = $("sbx3"), side = $("sbx3-side"), web = $("sbx3-web");
 
   function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; }
+  function sv(tag, attrs, text){ var e = document.createElementNS(SVGNS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = String(text); return e; }
   function btn(label, cls, fn){ var b = el("button", "btn sm" + (cls ? " " + cls : ""), label); b.type = "button"; b.addEventListener("click", fn); return b; }
+  function link(label, href){ var a = el("a", "btn sm ghost", label); a.href = href; a.target = "_blank"; a.rel = "noopener"; return a; }
   function safeUrl(u){ return (typeof u === "string" && /^https:\/\//.test(u)) ? u : null; }
   function ymd(d){ return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function today(){ return ymd(new Date()); }
   function tomorrow(){ var d = new Date(); d.setDate(d.getDate() + 1); return ymd(d); }
   function prettyDate(s){ if (!s) return ""; var p = String(s).slice(0, 10).split("-"); var d = new Date(+p[0], +p[1] - 1, +p[2]); return d.toLocaleDateString(undefined, {weekday: "short", month: "short", day: "numeric"}); }
   function toast(msg){ var t = $("sbx3-toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove("show"); }, 2600); }
+  function short(s, n){ s = String(s || ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
 
+  var CONN = {
+    connecting: {dot: "", label: "Connecting…"},
+    live: {dot: "ok", label: "Notion live"},
+    approval: {dot: "warn", label: "Notion needs your OK"},
+    off: {dot: "err", label: "Notion off for this page"},
+    missing: {dot: "err", label: "Notion not connected"},
+    reauth: {dot: "err", label: "Reconnect Notion"},
+    noview: {dot: "err", label: "Connectors unavailable here"},
+    down: {dot: "warn", label: "Notion not answering"}
+  };
+  function connFrom(e){
+    var c = e && e.code;
+    if (c === "approval_required" || c === "consent_required") return "approval";
+    if (c === "not_in_manifest" || c === "blocked_by_policy") return "off";
+    if (c === "server_not_connected" || c === "server_not_found" || c === "selection_required") return "missing";
+    if (c === "needs_reauth") return "reauth";
+    if (c === "not_granted" || c === "capability_disabled" || c === "capability_removed") return "noview";
+    return "down";
+  }
   function errText(e){
     var c = e && e.code;
-    if (c === "needs_reauth") return "Reconnect Notion in claude.ai Settings → Connectors.";
-    if (c === "server_not_connected" || c === "server_not_found") return "Add Notion in claude.ai Settings → Connectors.";
-    if (c === "selection_required") return "Choose which Notion connection this page should use when claude.ai asks.";
-    if (c === "not_in_manifest") return "Notion is turned off for this page.";
-    if (c === "blocked_by_policy") return "Your organization blocks this Notion tool.";
-    if (c === "approval_required") return "This needs your approval. Tap Retry and allow it.";
-    if (c === "not_granted" || c === "capability_disabled" || c === "capability_removed") return "Connectors aren't available in this view. Open Sandbox in claude.ai.";
-    if (c === "tool_error") return "Notion refused that: " + ((e && e.message) || "unknown reason").slice(0, 140);
+    if (c === "tool_error") return "Notion refused that: " + short((e && e.message) || "unknown reason", 140);
+    var s = connFrom(e);
+    if (s === "approval") return "Tap Connect Notion and choose Allow.";
+    if (s === "off") return "Notion is turned off for this page.";
+    if (s === "missing") return "Notion isn't connected to your claude.ai account here.";
+    if (s === "reauth") return "Reconnect Notion in claude.ai Settings → Connectors.";
+    if (s === "noview") return "This view can't use connectors. Open Sandbox in the normal viewer.";
     return "Notion didn't answer. Try again in a moment.";
   }
-  function denial(e){ var c = e && e.code; return ["needs_reauth","server_not_connected","server_not_found","not_in_manifest","blocked_by_policy","approval_required","selection_required","not_granted","capability_disabled"].indexOf(c) >= 0; }
 
   function rowsOf(res){
     var p = res && res.payload;
@@ -128,91 +193,208 @@
     if (busy) return Promise.resolve();
     busy = true; renderHead();
     var jobs = {
-      needs: function(){ return query(DS.needs, [sel("Status", "Open")], [{property: "Due", direction: "ascending"}], 60); },
-      gate:  function(){ return query(DS.gate, [sel("Status", "Pending")], null, 20); },
+      needs: function(){ return query(DS.needs, [sel("Status", "Open")], [{property: "Due", direction: "ascending"}], 80); },
+      gate:  function(){ return query(DS.gate, null, null, 100); },
       runs:  function(){ return query(DS.runs, null, [{property: "Date", direction: "descending"}], 30); }
     };
-    return Promise.all(Object.keys(jobs).map(function(k){
-      return jobs[k]().then(function(rows){ state[k] = rows; delete errs[k]; })
-        .catch(function(e){ errs[k] = e || {code: "upstream_error"}; if (denial(e)) state[k] = []; });
-    })).then(function(){ busy = false; loadedOnce = true; lastAt = Date.now(); render(); });
+    var keys = ["needs", "gate", "runs"];
+    return Promise.all(keys.map(function(k){
+      return jobs[k]().then(function(rows){ state[k] = rows; delete errs[k]; return null; })
+        .catch(function(e){ errs[k] = e || {code: "upstream_error"}; if (connFrom(e) !== "down") state[k] = []; return errs[k]; });
+    })).then(function(res){
+      busy = false; lastAt = Date.now();
+      var bad = res.filter(Boolean);
+      if (bad.length === keys.length){ conn = {state: connFrom(bad[0]), code: bad[0].code || "unknown"}; }
+      else { conn = {state: "live", code: ""}; loadedOnce = true; }
+      render();
+    });
   }
 
   function dueOf(r){ return r["date:Due:start"] || (r.Due && (r.Due.start || r.Due)) || ""; }
   function dateOf(r){ return r["date:Date:start"] || (r.Date && (r.Date.start || r.Date)) || ""; }
+  function pillarOf(r){ var p = r.Pillar; for (var i = 0; i < 5; i++) if (PILLARS[i].name === p) return p; return "Inbox"; }
   function visibleNeeds(){ var t = today(); return state.needs.filter(function(r){ var d = String(dueOf(r)).slice(0, 10); return !d || d <= t; }); }
   function laterNeeds(){ var t = today(); return state.needs.filter(function(r){ var d = String(dueOf(r)).slice(0, 10); return d && d > t; }); }
+  function pending(){ return state.gate.filter(function(r){ return r.Status === "Pending"; }); }
+  function approved(){ return state.gate.filter(function(r){ return r.Status === "Approved"; }); }
+  function latest(agent){ for (var i = 0; i < state.runs.length; i++){ if (state.runs[i].Agent === agent) return state.runs[i]; } return null; }
+  function isOverdue(r){ var d = String(dueOf(r)).slice(0, 10); return d && d < today(); }
 
   function renderHead(){
-    var dot = $("sbx3-dot"), fresh = $("sbx3-fresh");
-    var anyErr = Object.keys(errs).length;
-    dot.dataset.s = !mcp ? (mcpDone ? "err" : "") : (anyErr === 3 ? "err" : anyErr ? "warn" : (loadedOnce ? "ok" : ""));
-    fresh.textContent = busy ? "Syncing…" : (lastAt ? "Updated " + new Date(lastAt).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}) : "");
-    var n = visibleNeeds().length + state.gate.length;
+    var c = CONN[conn.state] || CONN.down, connecting = busy && !loadedOnce;
+    $("sbx3-dot").dataset.s = connecting ? "" : c.dot;
+    $("sbx3-chipt").textContent = connecting ? "Connecting…" : c.label;
+    $("sbx3-fresh").textContent = busy ? "Syncing…" : (lastAt && conn.state === "live" ? "Updated " + new Date(lastAt).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}) : "");
+    var n = visibleNeeds().length + pending().length;
     var nb = $("sbx3-n"); nb.textContent = n; nb.dataset.zero = n ? "0" : "1";
     fab.title = n + " thing" + (n === 1 ? "" : "s") + " need you · Alt+B";
   }
 
+  /* ---------- the web ---------- */
+  function on(g, fn){
+    g.addEventListener("click", fn);
+    g.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); fn(); } });
+  }
+  function renderWeb(){
+    web.textContent = "";
+    var W = 800, H = 600, CX = 400, CY = 300, R1 = 165, R2 = 262;
+    var svg = sv("svg", {viewBox: "0 0 " + W + " " + H, "class": "sbx3-svg", role: "img", "aria-label": "Brain web: your pillars, what needs you, and the agents that feed the brain"});
+    svg.appendChild(sv("circle", {cx: CX, cy: CY, r: R1, "class": "ring"}));
+    svg.appendChild(sv("circle", {cx: CX, cy: CY, r: R2, "class": "ring"}));
+
+    var vis = visibleNeeds(), counts = {};
+    PILLARS.forEach(function(p){ counts[p.name] = []; });
+    vis.forEach(function(r){ counts[pillarOf(r)].push(r); });
+
+    var pos = {};
+    PILLARS.forEach(function(p, i){
+      var a = (-90 + i * 60) * Math.PI / 180;
+      pos[p.name] = {x: CX + R1 * Math.cos(a), y: CY + R1 * Math.sin(a), a: a};
+      var n = counts[p.name].length;
+      svg.appendChild(sv("line", {x1: CX, y1: CY, x2: pos[p.name].x, y2: pos[p.name].y, "class": "spoke", "stroke-width": Math.min(1.5 + n * 1.2, 6), stroke: n ? p.color : "var(--line2)", opacity: n ? .55 : 1}));
+    });
+
+    var orbit = sv("g", {"class": "orbit"});
+    AGENTS.forEach(function(ag, i){
+      var a = (-60 + i * 120) * Math.PI / 180, x = CX + R2 * Math.cos(a), y = CY + R2 * Math.sin(a);
+      var r = latest(ag.name);
+      orbit.appendChild(sv("line", {x1: x, y1: y, x2: CX, y2: CY, "class": ag.live ? "flow" : "spoke", opacity: ag.live ? (r ? .75 : .4) : .4}));
+      var g = sv("g", {"class": "node" + (selAgent === ag.name ? " sel" : ""), tabindex: "0", role: "button", "aria-label": ag.name + " agent"});
+      var cg = sv("g", {"class": "counter"});
+      cg.appendChild(sv("circle", {cx: x, cy: y, r: 30, "class": "body", fill: "var(--surface)", stroke: !r ? "var(--line2)" : r.Status === "OK" ? "var(--green)" : r.Status === "Partial" ? "#E0A800" : "var(--danger)", "stroke-width": 2.5, opacity: ag.live ? 1 : .55}));
+      cg.appendChild(sv("text", {x: x, y: y + 6, "text-anchor": "middle", "font-size": 18}, ag.icon));
+      cg.appendChild(sv("text", {x: x, y: y + 48, "text-anchor": "middle", "font-size": 12.5, "font-weight": 600}, ag.name));
+      cg.appendChild(sv("text", {x: x, y: y + 63, "text-anchor": "middle", "font-size": 11, "class": "mut"}, r ? (r.Status || "?") + " · " + prettyDate(dateOf(r)) : ag.next));
+      g.appendChild(cg);
+      g.appendChild(sv("title", {}, ag.name + (r ? ": last run " + (r.Status || "?") : ": " + ag.next)));
+      on(g, function(){ selAgent = selAgent === ag.name ? null : ag.name; selPillar = null; hlItem = null; render(); });
+      orbit.appendChild(g);
+    });
+    svg.appendChild(orbit);
+
+    PILLARS.forEach(function(p){
+      var P = pos[p.name], list = counts[p.name];
+      var g = sv("g", {"class": "node" + (selPillar === p.name ? " sel" : ""), tabindex: "0", role: "button", "aria-label": p.name + ": " + list.length + " need you"});
+      var n = Math.min(list.length, 8);
+      list.slice(0, 8).forEach(function(r, j){
+        var spread = Math.PI * 0.9, aa = P.a + (n === 1 ? 0 : (-spread / 2 + spread * j / (n - 1)));
+        var dx = P.x + 56 * Math.cos(aa), dy = P.y + 56 * Math.sin(aa);
+        g.appendChild(sv("line", {x1: P.x, y1: P.y, x2: dx, y2: dy, stroke: p.color, "stroke-width": 1, opacity: .5}));
+        var dot = sv("circle", {cx: dx, cy: dy, r: hlItem === r.url ? 9 : 7, fill: isOverdue(r) ? "var(--danger)" : p.color, stroke: "var(--surface)", "stroke-width": 2});
+        dot.appendChild(sv("title", {}, short(r.Item, 80)));
+        dot.addEventListener("click", function(ev){ ev.stopPropagation(); selPillar = p.name; selAgent = null; hlItem = r.url; render(); });
+        g.appendChild(dot);
+      });
+      if (list.length) g.appendChild(sv("circle", {cx: P.x, cy: P.y, r: 46, fill: p.color, "class": "halo", opacity: .2}));
+      g.appendChild(sv("circle", {cx: P.x, cy: P.y, r: 34, "class": "body", fill: p.color, stroke: "var(--surface)", "stroke-width": 2}));
+      g.appendChild(sv("text", {x: P.x, y: P.y + 6, "text-anchor": "middle", "font-size": 18, "font-weight": 800, style: "fill:#fff"}, list.length));
+      var s = Math.sin(P.a), ly = s < -0.3 ? P.y - 44 : s > 0.3 ? P.y + 72 : P.y + 52;
+      g.appendChild(sv("text", {x: P.x, y: ly, "text-anchor": "middle", "font-size": 13, "font-weight": 700}, p.name));
+      if (list.length > 8) g.appendChild(sv("text", {x: P.x, y: ly + 14, "text-anchor": "middle", "font-size": 11, "class": "mut"}, "+" + (list.length - 8) + " more"));
+      on(g, function(){ selPillar = selPillar === p.name ? null : p.name; selAgent = null; hlItem = null; render(); });
+      svg.appendChild(g);
+    });
+
+    var pend = pending();
+    var cg2 = sv("g", {"class": "node" + (!selPillar && !selAgent ? " sel" : ""), tabindex: "0", role: "button", "aria-label": "The brain: show everything"});
+    cg2.appendChild(sv("circle", {cx: CX, cy: CY, r: 80, fill: "var(--accent)", "class": "halo", opacity: .14}));
+    pend.slice(0, 10).forEach(function(r, j){
+      var aa = (j / pend.length) * Math.PI * 2 - Math.PI / 2;
+      var d = sv("circle", {cx: CX + 72 * Math.cos(aa), cy: CY + 72 * Math.sin(aa), r: 5, fill: "#E0A800", stroke: "var(--surface)", "stroke-width": 1.5});
+      d.appendChild(sv("title", {}, "Waiting for approval: " + short(r.Fact, 80))); cg2.appendChild(d);
+    });
+    cg2.appendChild(sv("circle", {cx: CX, cy: CY, r: 60, "class": "body", fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 3}));
+    cg2.appendChild(sv("text", {x: CX, y: CY - 4, "text-anchor": "middle", "font-size": 17, "font-weight": 800, style: "fill:var(--accent-ink)"}, "Brain"));
+    cg2.appendChild(sv("text", {x: CX, y: CY + 15, "text-anchor": "middle", "font-size": 11.5, style: "fill:var(--accent-ink);opacity:.85"}, approved().length + " facts · " + pend.length + " waiting"));
+    on(cg2, function(){ selPillar = null; selAgent = null; hlItem = null; render(); });
+    svg.appendChild(cg2);
+
+    svg.appendChild(sv("text", {x: 16, y: H - 16, "font-size": 11, "class": "mut"}, "Tap a pillar to filter · yellow dots = facts waiting · red = overdue"));
+    web.appendChild(svg);
+  }
+
+  /* ---------- the side column ---------- */
   function sectionErr(card, k){
-    if (!errs[k]) return;
+    if (!errs[k] || conn.state !== "live") return;
     var row = el("div", "sbx3-err"); row.appendChild(el("span", "", errText(errs[k])));
     row.appendChild(btn("Retry", "", function(){ load(); }));
     card.appendChild(row);
   }
 
-  function latest(agent){ for (var i = 0; i < state.runs.length; i++){ if (state.runs[i].Agent === agent) return state.runs[i]; } return null; }
+  function connCard(){
+    var c = el("div", "sbx3-card sbx3-conn");
+    c.appendChild(el("h3", "", "Notion isn't linked to this page yet"));
+    c.appendChild(el("div", "sbx3-small", "The Brain reads three databases on your Sandbox Brain page in Notion (inside LifeOS 2.0), through the Notion connector on your claude.ai account."));
+    var ol = el("ol");
+    var steps = conn.state === "noview" ? ["Open Sandbox in the normal viewer (button below).", "Open the Brain and tap Connect Notion.", "Choose Allow when claude.ai asks."]
+      : conn.state === "missing" ? ["In claude.ai, open Settings → Connectors and connect Notion with the workspace that has LifeOS.", "Come back here and tap Connect Notion."]
+      : conn.state === "reauth" ? ["In claude.ai, open Settings → Connectors and reconnect Notion.", "Come back here and tap Connect Notion."]
+      : conn.state === "off" ? ["Turn Notion back on for this page in its connector settings in claude.ai.", "Tap Connect Notion."]
+      : ["Tap Connect Notion.", "Choose Allow when claude.ai asks to let Sandbox use Notion."];
+    steps.forEach(function(s){ ol.appendChild(el("li", "", s)); });
+    c.appendChild(ol);
+    var row = el("div", "sbx3-cap");
+    var b = btn("Connect Notion", "primary", function(){ b.disabled = true; load().then(function(){ b.disabled = false; }); });
+    row.appendChild(b);
+    if (conn.state !== "live") row.appendChild(link("Open normal viewer", V3_URL));
+    c.appendChild(row);
+    if (conn.code) c.appendChild(el("div", "sbx3-code", "status: " + conn.code));
+    return c;
+  }
 
-  function render(){
-    renderHead();
-    if (!isOpen) return;
-    body.textContent = "";
-    if (!mcp){
-      var c0 = el("div", "sbx3-card");
-      c0.appendChild(el("h3", "", "Brain offline"));
-      c0.appendChild(el("div", "sbx3-small", mcpDone ? "Connectors aren't available in this view. Open Sandbox in claude.ai with Notion connected." : "Connecting to Notion…"));
-      body.appendChild(c0); return;
-    }
-    if (errs.needs && errs.gate && errs.runs && errs.needs.code === errs.runs.code){
-      var cx = el("div", "sbx3-card"); cx.appendChild(el("h3", "", "Can't reach your brain"));
-      sectionErr(cx, "needs"); body.appendChild(cx); return;
-    }
-
-    var mb = latest("Morning Brief");
-    var c1 = el("div", "sbx3-card");
+  function todayCards(){
+    var mb = latest("Morning Brief"), c1 = el("div", "sbx3-card");
     var h1 = el("h3"); h1.appendChild(el("span", "grow", mb ? "Today · " + prettyDate(dateOf(mb)) : "Today"));
-    if (mb && safeUrl(mb.url)){ var a1 = el("a", "btn sm ghost", "Full brief"); a1.href = mb.url; a1.target = "_blank"; a1.rel = "noopener"; h1.appendChild(a1); }
+    if (mb && safeUrl(mb.url)) h1.appendChild(link("Full brief", mb.url));
     c1.appendChild(h1);
     if (mb){
       if (String(dateOf(mb)).slice(0, 10) !== today()) c1.appendChild(el("div", "sbx3-small", "Latest brief is from " + prettyDate(dateOf(mb)) + "."));
       c1.appendChild(el("div", "sbx3-frog", "🐸 " + (mb.Frog || "No Frog set")));
       if (mb["Top 3"]) c1.appendChild(el("div", "sbx3-pre", mb["Top 3"]));
       if (mb.Summary) c1.appendChild(el("div", "sbx3-small", mb.Summary));
-    } else {
-      c1.appendChild(el("div", "sbx3-empty", "Your first Morning Brief lands at 6:10am. Your Frog and Top 3 will show here."));
-    }
+    } else c1.appendChild(el("div", "sbx3-empty", "Your first Morning Brief lands at 6:10am. Your Frog and Top 3 will show here."));
     sectionErr(c1, "runs");
-    body.appendChild(c1);
-
-    var weekAgo = new Date(); weekAgo.setDate(weekAgo.getDate() - 7); var wk = ymd(weekAgo);
-    var mins = 0, runsWk = 0;
+    side.appendChild(c1);
+    var weekAgo = new Date(); weekAgo.setDate(weekAgo.getDate() - 7); var wk = ymd(weekAgo), mins = 0, runsWk = 0;
     state.runs.forEach(function(r){ var d = String(dateOf(r)).slice(0, 10); if (d && d >= wk){ runsWk++; mins += Number(r["Minutes Saved"]) || 0; } });
     var st = el("div", "sbx3-stat");
     [[visibleNeeds().length, "need you now"], [mins >= 60 ? (Math.floor(mins / 60) + "h " + (mins % 60) + "m") : (mins + "m"), "saved this week"], [runsWk, "agent runs, 7 days"]].forEach(function(x){
       var d = el("div"); d.appendChild(el("b", "", x[0])); d.appendChild(el("span", "", x[1])); st.appendChild(d);
     });
-    body.appendChild(st);
+    side.appendChild(st);
+  }
 
+  function agentCard(name){
+    var c = el("div", "sbx3-card"), r = latest(name), meta = AGENTS.filter(function(a){ return a.name === name; })[0];
+    var h = el("h3"); h.appendChild(el("span", "grow", name)); if (r && safeUrl(r.url)) h.appendChild(link("Open run", r.url)); h.appendChild(btn("Back", "ghost", function(){ selAgent = null; render(); }));
+    c.appendChild(h);
+    if (!r){ c.appendChild(el("div", "sbx3-empty", "No runs yet · " + meta.next)); return c; }
+    c.appendChild(el("div", "sbx3-small", (r.Status || "?") + " · " + prettyDate(dateOf(r)) + (r["Minutes Saved"] ? " · saved ~" + r["Minutes Saved"] + " min" : "")));
+    if (r.Frog) c.appendChild(el("div", "sbx3-frog", "🐸 " + r.Frog));
+    if (r["Top 3"]) c.appendChild(el("div", "sbx3-pre", r["Top 3"]));
+    if (r.Summary) c.appendChild(el("div", "sbx3-small", r.Summary));
+    var runs = state.runs.filter(function(x){ return x.Agent === name; }).slice(1, 6);
+    if (runs.length){
+      c.appendChild(el("div", "sbx3-small", "Earlier runs"));
+      runs.forEach(function(x){ var row = el("div", "sbx3-agent"), d = el("span", "sbx3-dot"); d.dataset.s = x.Status === "OK" ? "ok" : x.Status === "Partial" ? "warn" : "err"; row.appendChild(d); row.appendChild(el("span", "grow", prettyDate(dateOf(x)))); row.appendChild(el("span", "sbx3-small", x.Status || "?")); c.appendChild(row); });
+    }
+    return c;
+  }
+
+  function needsCard(){
     var c2 = el("div", "sbx3-card");
-    var h2 = el("h3"); h2.appendChild(el("span", "grow", "What needs you")); c2.appendChild(h2);
-    var list = visibleNeeds();
-    if (!list.length && !errs.needs) c2.appendChild(el("div", "sbx3-empty", "Nothing needs you. Go do the Frog."));
-    list.forEach(function(r){
-      var it = el("div", "sbx3-item"), m = el("div", "m");
+    var h2 = el("h3"); h2.appendChild(el("span", "grow", selPillar ? selPillar + " · what needs you" : "What needs you"));
+    if (selPillar) h2.appendChild(btn("Show all", "ghost", function(){ selPillar = null; hlItem = null; render(); }));
+    c2.appendChild(h2);
+    var list = visibleNeeds().filter(function(r){ return !selPillar || pillarOf(r) === selPillar; });
+    if (!list.length && !errs.needs) c2.appendChild(el("div", "sbx3-empty", selPillar ? "Nothing in " + selPillar + " needs you." : "Nothing needs you. Go do the Frog."));
+    list.forEach(function(r, i){
+      var it = el("div", "sbx3-item" + (i === 0 ? " first" : "") + (hlItem === r.url ? " hl" : "")), m = el("div", "m");
       m.appendChild(el("div", "t", r.Item || "Untitled"));
       if (r.Why) m.appendChild(el("div", "w", r.Why));
       var tags = el("div", "sbx3-tags");
       if (r.Type) tags.appendChild(el("span", "sbx3-tag", r.Type));
-      if (r.Pillar) tags.appendChild(el("span", "sbx3-tag", r.Pillar));
+      tags.appendChild(el("span", "sbx3-tag", pillarOf(r)));
       if (r.Agent && r.Agent !== "Me") tags.appendChild(el("span", "sbx3-tag", r.Agent));
       var du = String(dueOf(r)).slice(0, 10);
       if (du) tags.appendChild(el("span", "sbx3-tag" + (du < today() ? " due" : ""), du < today() ? "Overdue · " + prettyDate(du) : "Due " + prettyDate(du)));
@@ -220,15 +402,15 @@
       var acts = el("div", "sbx3-acts");
       acts.appendChild(btn("Done", "primary", function(){ act(r, {Status: "Done"}, "Cleared"); }));
       acts.appendChild(btn("Tomorrow", "", function(){ act(r, {"date:Due:start": tomorrow(), "date:Due:is_datetime": 0}, "Moved to tomorrow"); }));
-      var lk = safeUrl(r.Link) || safeUrl(r.url);
-      if (lk){ var a = el("a", "btn sm ghost", "Open"); a.href = lk; a.target = "_blank"; a.rel = "noopener"; acts.appendChild(a); }
+      var lk = safeUrl(r.Link) || safeUrl(r.url); if (lk) acts.appendChild(link("Open", lk));
       it.appendChild(acts); c2.appendChild(it);
+      if (hlItem === r.url) setTimeout(function(){ it.scrollIntoView({block: "nearest"}); }, 30);
     });
-    var later = laterNeeds().length;
+    var later = laterNeeds().filter(function(r){ return !selPillar || pillarOf(r) === selPillar; }).length;
     if (later) c2.appendChild(el("div", "sbx3-small", later + " more scheduled for later."));
     sectionErr(c2, "needs");
     var cap = el("form", "sbx3-cap");
-    var inp = el("input", "field"); inp.placeholder = "Capture something…"; inp.setAttribute("aria-label", "Capture an item to Needs You"); inp.maxLength = 200;
+    var inp = el("input", "field"); inp.placeholder = selPillar && selPillar !== "Inbox" ? "Capture to " + selPillar + "…" : "Capture something…"; inp.setAttribute("aria-label", "Capture an item to Needs You"); inp.maxLength = 200;
     var add = el("button", "btn sm primary", "Add"); add.type = "submit";
     cap.appendChild(inp); cap.appendChild(add);
     var capErr = el("div", "sbx3-err"); capErr.style.display = "none";
@@ -237,21 +419,24 @@
       ev.preventDefault();
       var v = inp.value.trim();
       if (!v){ capErr.textContent = "Type something to capture first."; capErr.style.display = "flex"; inp.focus(); return; }
+      var props = {Item: v, Status: "Open", Type: "Do", Source: "Manual", Agent: "Me"};
+      if (selPillar && selPillar !== "Inbox") props.Pillar = selPillar;
       add.disabled = true;
-      mcp.callTool("Notion", "notion-create-pages", {parent: {type: "data_source_id", data_source_id: NEEDS_ID}, allow_async: false,
-        pages: [{properties: {Item: v, Status: "Open", Type: "Do", Source: "Manual", Agent: "Me"}}]}, {cache: false})
+      mcp.callTool("Notion", "notion-create-pages", {parent: {type: "data_source_id", data_source_id: NEEDS_ID}, allow_async: false, pages: [{properties: props}]}, {cache: false})
         .then(function(){ inp.value = ""; toast("Captured to Needs You"); load(); })
         .catch(function(e){ capErr.textContent = errText(e) + (e && (e.code === "server_unavailable" || e.code === "upstream_error") ? " Check Notion before adding it again." : ""); capErr.style.display = "flex"; })
         .then(function(){ add.disabled = false; });
     });
     c2.appendChild(cap); c2.appendChild(capErr);
-    body.appendChild(c2);
+    return c2;
+  }
 
-    var c3 = el("div", "sbx3-card");
+  function gateCard(){
+    var c3 = el("div", "sbx3-card"), list = pending();
     c3.appendChild(el("h3", "", "Memory gate · facts waiting for you"));
-    if (!state.gate.length && !errs.gate) c3.appendChild(el("div", "sbx3-empty", "No facts waiting. Agents only remember what you approve."));
-    state.gate.forEach(function(r){
-      var it = el("div", "sbx3-item"), m = el("div", "m");
+    if (!list.length && !errs.gate) c3.appendChild(el("div", "sbx3-empty", "No facts waiting. Agents only remember what you approve (" + approved().length + " so far)."));
+    list.forEach(function(r, i){
+      var it = el("div", "sbx3-item" + (i === 0 ? " first" : "")), m = el("div", "m");
       m.appendChild(el("div", "t", r.Fact || "Untitled"));
       if (r.Evidence) m.appendChild(el("div", "w", "Seen in: " + r.Evidence));
       it.appendChild(m);
@@ -261,47 +446,73 @@
       it.appendChild(acts); c3.appendChild(it);
     });
     sectionErr(c3, "gate");
-    body.appendChild(c3);
+    return c3;
+  }
 
-    var c4 = el("div", "sbx3-card");
-    c4.appendChild(el("h3", "", "Agents"));
-    AGENTS.forEach(function(a){
-      var r = latest(a.name), row = el("div", "sbx3-agent");
-      var d = el("span", "sbx3-dot"); d.dataset.s = !r ? "" : r.Status === "OK" ? "ok" : r.Status === "Partial" ? "warn" : "err";
-      row.appendChild(d); row.appendChild(el("span", "grow", a.name));
-      row.appendChild(el("span", "sbx3-small", r ? (r.Status || "?") + " · " + prettyDate(dateOf(r)) : "No runs yet · " + a.next));
-      c4.appendChild(row);
-    });
-    body.appendChild(c4);
+  function renderSide(){
+    side.textContent = "";
+    if (!mcp){
+      var c0 = el("div", "sbx3-card sbx3-conn");
+      c0.appendChild(el("h3", "", mcpDone ? "Connectors aren't available in this view" : "Connecting…"));
+      if (mcpDone){
+        c0.appendChild(el("div", "sbx3-small", "This copy of Sandbox can't reach your connectors. Open it in the normal claude.ai viewer, where Notion can be allowed."));
+        var r0 = el("div", "sbx3-cap"); r0.appendChild(link("Open normal viewer", V3_URL)); c0.appendChild(r0);
+        if (conn.code) c0.appendChild(el("div", "sbx3-code", "status: " + conn.code));
+      }
+      side.appendChild(c0); return;
+    }
+    if (conn.state !== "live" && conn.state !== "connecting"){ side.appendChild(connCard()); return; }
+    if (selAgent) side.appendChild(agentCard(selAgent));
+    else if (!selPillar) todayCards();
+    side.appendChild(needsCard());
+    if (!selPillar && !selAgent) side.appendChild(gateCard());
   }
 
   function act(r, props, msg, key){
     key = key || "needs";
-    var before = state[key].slice();
-    if (props.Status) state[key] = state[key].filter(function(x){ return x.url !== r.url; });
-    else Object.keys(props).forEach(function(k){ r[k] = props[k]; });
+    var before = state[key].map(function(x){ return Object.assign({}, x); });
+    var row = state[key].filter(function(x){ return x.url === r.url; })[0];
+    if (row) Object.keys(props).forEach(function(k){ row[k] = props[k]; });
+    if (key === "needs" && props.Status) state.needs = state.needs.filter(function(x){ return x.url !== r.url; });
     render();
     updateProps(r.url, props).then(function(){ toast(msg); load(); })
       .catch(function(e){ state[key] = before; render(); toast(errText(e)); });
   }
 
+  function render(){ renderHead(); if (!isOpen) return; renderWeb(); renderSide(); }
+
+  function setMode(focus){ panel.classList.toggle("focus", focus); $("sbx3-mweb").setAttribute("aria-pressed", focus ? "false" : "true"); $("sbx3-mfocus").setAttribute("aria-pressed", focus ? "true" : "false"); try { localStorage.setItem("sbx3:mode", focus ? "focus" : "web"); } catch (e) {} }
   function setOpen(v){
-    isOpen = v; panel.classList.toggle("open", v); panel.setAttribute("aria-hidden", v ? "false" : "true"); fab.setAttribute("aria-expanded", v ? "true" : "false");
+    isOpen = v; panel.classList.toggle("open", v); fab.setAttribute("aria-expanded", v ? "true" : "false");
     if (v){ render(); if (!lastAt || Date.now() - lastAt > 60000) load(); setTimeout(function(){ $("sbx3-x").focus(); }, 50); }
     else fab.focus();
   }
   fab.addEventListener("click", function(){ setOpen(!isOpen); });
   $("sbx3-x").addEventListener("click", function(){ setOpen(false); });
   $("sbx3-ref").addEventListener("click", function(){ load(); });
+  $("sbx3-mweb").addEventListener("click", function(){ setMode(false); });
+  $("sbx3-mfocus").addEventListener("click", function(){ setMode(true); });
+  try { if (localStorage.getItem("sbx3:mode") === "focus") setMode(true); } catch (e) {}
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape" && isOpen){ setOpen(false); }
     if (e.altKey && (e.key === "b" || e.key === "B" || e.code === "KeyB")){ e.preventDefault(); setOpen(!isOpen); }
   });
-  setInterval(function(){ if (mcp && !document.hidden && Date.now() - lastAt > 5 * 60000) load(); }, 60000);
+  setInterval(function(){ if (mcp && conn.state === "live" && !document.hidden && Date.now() - lastAt > 5 * 60000) load(); }, 60000);
 
   (function boot(){
-    if (!(window.claude && typeof window.claude.use === "function")){ mcpDone = true; renderHead(); return; }
-    window.claude.use("mcp").then(function(m){ mcp = m; }).catch(function(){ mcp = null; }).then(function(){ mcpDone = true; renderHead(); if (mcp) load(); });
+    if (!(window.claude && typeof window.claude.use === "function")){ mcpDone = true; conn = {state: "noview", code: "no_runtime"}; renderHead(); return; }
+    window.claude.use("mcp").then(function(m){ mcp = m; }).catch(function(){ mcp = null; }).then(function(){
+      mcpDone = true;
+      if (!mcp){ conn = {state: "noview", code: "mcp_unavailable"}; render(); return; }
+      var probe = typeof mcp.listTools === "function" ? mcp.listTools("Notion") : Promise.resolve(null);
+      probe.then(function(lt){
+        var s = lt && lt.servers && lt.servers.filter(function(x){ return x.server === "Notion"; })[0];
+        if (lt && !s){ conn = {state: "missing", code: "notion_not_listed"}; render(); return; }
+        if (s && s.authStatus === "needs_reauth"){ conn = {state: "reauth", code: "needs_reauth"}; render(); return; }
+        if (s && (!s.tools || !s.tools.length)){ conn = {state: "missing", code: "notion_no_tools"}; render(); return; }
+        load();
+      }).catch(function(){ load(); });
+    });
   })();
 })();
 </script>
