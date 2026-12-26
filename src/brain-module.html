@@ -1,0 +1,307 @@
+<!-- Sandbox v3 · Brain module. Inserted at the end of the body in Sandbox v2's index.html. -->
+<style id="sbx3-css">
+#sbx3-fab{position:fixed;right:14px;bottom:66px;z-index:900;display:flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:var(--shadow-lg);font-weight:600;font-size:13.5px}
+#sbx3-fab:hover{filter:brightness(.98)}
+@media (max-width:700px){#sbx3-fab{right:10px;bottom:74px;height:40px}}
+#sbx3-fab svg{width:18px;height:18px;color:var(--accent)}
+#sbx3-fab .n{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--danger);color:#fff;font-size:11.5px;display:inline-flex;align-items:center;justify-content:center}
+#sbx3-fab .n[data-zero="1"]{background:var(--green)}
+#sbx3{position:fixed;top:0;right:0;bottom:0;width:400px;max-width:100vw;z-index:950;background:var(--bg);border-left:1px solid var(--line);box-shadow:var(--shadow-lg);transform:translateX(105%);transition:transform .22s ease;display:flex;flex-direction:column;visibility:hidden}
+#sbx3.open{transform:none;visibility:visible}
+@media (prefers-reduced-motion:reduce){#sbx3{transition:none}}
+.sbx3-head{display:flex;align-items:center;gap:8px;padding:14px 14px 10px;border-bottom:1px solid var(--line);background:var(--side)}
+.sbx3-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.sbx3-dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.sbx3-dot[data-s="ok"]{background:var(--green)}.sbx3-dot[data-s="warn"]{background:#E0A800}.sbx3-dot[data-s="err"]{background:var(--danger)}
+.sbx3-fresh{font-size:11.5px;color:var(--muted)}
+.sbx3-body{flex:1;overflow:auto;padding:12px 14px 28px;display:flex;flex-direction:column;gap:12px}
+.sbx3-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.sbx3-card h3{margin:0 0 8px;font-size:12.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px}
+.sbx3-card h3 .grow{flex:1}
+.sbx3-frog{font-size:15px;font-weight:700;line-height:1.35}
+.sbx3-small{font-size:12.5px;color:var(--muted);line-height:1.45}
+.sbx3-pre{white-space:pre-line;font-size:13px;line-height:1.5;margin-top:6px}
+.sbx3-stat{display:flex;gap:8px}
+.sbx3-stat>div{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px}
+.sbx3-stat b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.sbx3-stat span{font-size:11.5px;color:var(--muted)}
+.sbx3-item{display:flex;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.sbx3-item:first-of-type{border-top:0;padding-top:2px}
+.sbx3-item .m{flex:1;min-width:0}
+.sbx3-item .t{font-weight:600;line-height:1.35;word-wrap:break-word}
+.sbx3-item .w{font-size:12.5px;color:var(--muted);margin-top:2px}
+.sbx3-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.sbx3-tag{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--accent-soft);color:var(--ink)}
+.sbx3-tag.due{background:color-mix(in srgb,var(--danger) 14%,transparent)}
+.sbx3-acts{display:flex;flex-direction:column;gap:4px;flex:none}
+.sbx3-acts .btn{min-height:26px;padding:0 8px;font-size:12px}
+.sbx3-cap{display:flex;gap:6px;margin-top:8px}
+.sbx3-cap input{flex:1;min-width:0}
+.sbx3-empty{font-size:13px;color:var(--muted);padding:4px 0}
+.sbx3-err{font-size:12.5px;color:var(--danger);display:flex;align-items:center;gap:8px;margin:4px 0}
+.sbx3-agent{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px}
+.sbx3-agent .grow{flex:1}
+#sbx3-toast{position:fixed;left:50%;bottom:126px;transform:translateX(-50%);z-index:960;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}
+#sbx3-toast.show{opacity:1}
+</style>
+<button id="sbx3-fab" type="button" aria-controls="sbx3" aria-expanded="false" title="Open the Brain (Alt+B)">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3a3 3 0 0 0-3 3v.2A3 3 0 0 0 4 9a3 3 0 0 0 .8 2A3 3 0 0 0 4 13a3 3 0 0 0 2 2.8V16a3 3 0 0 0 3 3h0a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3z"/><path d="M15 3a3 3 0 0 1 3 3v.2A3 3 0 0 1 20 9a3 3 0 0 1-.8 2A3 3 0 0 1 20 13a3 3 0 0 1-2 2.8V16a3 3 0 0 1-3 3h0a3 3 0 0 1-3-3"/></svg>
+  <span>Brain</span><span class="n" id="sbx3-n" data-zero="1">0</span>
+</button>
+<aside id="sbx3" aria-label="Brain" aria-hidden="true">
+  <div class="sbx3-head">
+    <span class="sbx3-dot" id="sbx3-dot" title="Notion connection"></span>
+    <h2>Brain</h2>
+    <span class="sbx3-fresh" id="sbx3-fresh"></span>
+    <span class="grow"></span>
+    <button class="btn sm ghost" id="sbx3-ref" type="button">Refresh</button>
+    <a class="btn sm ghost" id="sbx3-nl" href="https://app.notion.com/p/4423908d4aab81acbacaf7740cf8b843" target="_blank" rel="noopener">Notion</a>
+    <button class="ic" id="sbx3-x" type="button" aria-label="Close the Brain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sbx3-body" id="sbx3-body"></div>
+</aside>
+<div id="sbx3-toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  "use strict";
+  var DS = {
+    needs: "collection://4423908d-4aab-81ba-9a2f-000b386ffc2c",
+    gate:  "collection://4423908d-4aab-81e4-9ddb-000b28693957",
+    runs:  "collection://4423908d-4aab-8132-adc9-000bb983207d"
+  };
+  var NEEDS_ID = "4423908d-4aab-81ba-9a2f-000b386ffc2c";
+  var AGENTS = [
+    {name: "Morning Brief", next: "Runs daily at 6:10am"},
+    {name: "Weekly Review", next: "Runs Sundays at 5:40pm"}
+  ];
+  var mcp = null, mcpDone = false, isOpen = false, busy = false, lastAt = 0;
+  var state = {needs: [], gate: [], runs: []}, errs = {}, loadedOnce = false;
+  var $ = function(id){ return document.getElementById(id); };
+  var fab = $("sbx3-fab"), panel = $("sbx3"), body = $("sbx3-body");
+
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; }
+  function btn(label, cls, fn){ var b = el("button", "btn sm" + (cls ? " " + cls : ""), label); b.type = "button"; b.addEventListener("click", fn); return b; }
+  function safeUrl(u){ return (typeof u === "string" && /^https:\/\//.test(u)) ? u : null; }
+  function ymd(d){ return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function today(){ return ymd(new Date()); }
+  function tomorrow(){ var d = new Date(); d.setDate(d.getDate() + 1); return ymd(d); }
+  function prettyDate(s){ if (!s) return ""; var p = String(s).slice(0, 10).split("-"); var d = new Date(+p[0], +p[1] - 1, +p[2]); return d.toLocaleDateString(undefined, {weekday: "short", month: "short", day: "numeric"}); }
+  function toast(msg){ var t = $("sbx3-toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove("show"); }, 2600); }
+
+  function errText(e){
+    var c = e && e.code;
+    if (c === "needs_reauth") return "Reconnect Notion in claude.ai Settings → Connectors.";
+    if (c === "server_not_connected" || c === "server_not_found") return "Add Notion in claude.ai Settings → Connectors.";
+    if (c === "selection_required") return "Choose which Notion connection this page should use when claude.ai asks.";
+    if (c === "not_in_manifest") return "Notion is turned off for this page.";
+    if (c === "blocked_by_policy") return "Your organization blocks this Notion tool.";
+    if (c === "approval_required") return "This needs your approval. Tap Retry and allow it.";
+    if (c === "not_granted" || c === "capability_disabled" || c === "capability_removed") return "Connectors aren't available in this view. Open Sandbox in claude.ai.";
+    if (c === "tool_error") return "Notion refused that: " + ((e && e.message) || "unknown reason").slice(0, 140);
+    return "Notion didn't answer. Try again in a moment.";
+  }
+  function denial(e){ var c = e && e.code; return ["needs_reauth","server_not_connected","server_not_found","not_in_manifest","blocked_by_policy","approval_required","selection_required","not_granted","capability_disabled"].indexOf(c) >= 0; }
+
+  function rowsOf(res){
+    var p = res && res.payload;
+    if (typeof p === "string"){ try { p = JSON.parse(p); } catch (e) {} }
+    if (p && Array.isArray(p.results)) return p.results;
+    var out = [];
+    ((res && res.content) || []).forEach(function(b){
+      if (b && b.type === "text"){ try { var j = JSON.parse(b.text); if (j && Array.isArray(j.results)) out = out.concat(j.results); } catch (e) {} }
+    });
+    return out;
+  }
+  function sel(prop, val){ return {type: "property", property: prop, propertyType: "select", operator: "enum_is", value: {type: "exact", value: val}}; }
+  function query(ds, filter, sort, limit){
+    var data = {mode: "rows", data_source_url: ds, limit: limit || 50};
+    if (filter) data.filter = {type: "group", operator: "and", filters: filter};
+    if (sort) data.sort = sort;
+    return mcp.callTool("Notion", "notion-query-data-sources", {data: data}, {cache: false}).then(rowsOf);
+  }
+  function updateProps(url, props){
+    return mcp.callTool("Notion", "notion-update-page", {page_id: url, command: "update_properties", properties: props}, {cache: false});
+  }
+
+  function load(){
+    if (!mcp){ render(); return Promise.resolve(); }
+    if (busy) return Promise.resolve();
+    busy = true; renderHead();
+    var jobs = {
+      needs: function(){ return query(DS.needs, [sel("Status", "Open")], [{property: "Due", direction: "ascending"}], 60); },
+      gate:  function(){ return query(DS.gate, [sel("Status", "Pending")], null, 20); },
+      runs:  function(){ return query(DS.runs, null, [{property: "Date", direction: "descending"}], 30); }
+    };
+    return Promise.all(Object.keys(jobs).map(function(k){
+      return jobs[k]().then(function(rows){ state[k] = rows; delete errs[k]; })
+        .catch(function(e){ errs[k] = e || {code: "upstream_error"}; if (denial(e)) state[k] = []; });
+    })).then(function(){ busy = false; loadedOnce = true; lastAt = Date.now(); render(); });
+  }
+
+  function dueOf(r){ return r["date:Due:start"] || (r.Due && (r.Due.start || r.Due)) || ""; }
+  function dateOf(r){ return r["date:Date:start"] || (r.Date && (r.Date.start || r.Date)) || ""; }
+  function visibleNeeds(){ var t = today(); return state.needs.filter(function(r){ var d = String(dueOf(r)).slice(0, 10); return !d || d <= t; }); }
+  function laterNeeds(){ var t = today(); return state.needs.filter(function(r){ var d = String(dueOf(r)).slice(0, 10); return d && d > t; }); }
+
+  function renderHead(){
+    var dot = $("sbx3-dot"), fresh = $("sbx3-fresh");
+    var anyErr = Object.keys(errs).length;
+    dot.dataset.s = !mcp ? (mcpDone ? "err" : "") : (anyErr === 3 ? "err" : anyErr ? "warn" : (loadedOnce ? "ok" : ""));
+    fresh.textContent = busy ? "Syncing…" : (lastAt ? "Updated " + new Date(lastAt).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}) : "");
+    var n = visibleNeeds().length + state.gate.length;
+    var nb = $("sbx3-n"); nb.textContent = n; nb.dataset.zero = n ? "0" : "1";
+    fab.title = n + " thing" + (n === 1 ? "" : "s") + " need you · Alt+B";
+  }
+
+  function sectionErr(card, k){
+    if (!errs[k]) return;
+    var row = el("div", "sbx3-err"); row.appendChild(el("span", "", errText(errs[k])));
+    row.appendChild(btn("Retry", "", function(){ load(); }));
+    card.appendChild(row);
+  }
+
+  function latest(agent){ for (var i = 0; i < state.runs.length; i++){ if (state.runs[i].Agent === agent) return state.runs[i]; } return null; }
+
+  function render(){
+    renderHead();
+    if (!isOpen) return;
+    body.textContent = "";
+    if (!mcp){
+      var c0 = el("div", "sbx3-card");
+      c0.appendChild(el("h3", "", "Brain offline"));
+      c0.appendChild(el("div", "sbx3-small", mcpDone ? "Connectors aren't available in this view. Open Sandbox in claude.ai with Notion connected." : "Connecting to Notion…"));
+      body.appendChild(c0); return;
+    }
+    if (errs.needs && errs.gate && errs.runs && errs.needs.code === errs.runs.code){
+      var cx = el("div", "sbx3-card"); cx.appendChild(el("h3", "", "Can't reach your brain"));
+      sectionErr(cx, "needs"); body.appendChild(cx); return;
+    }
+
+    var mb = latest("Morning Brief");
+    var c1 = el("div", "sbx3-card");
+    var h1 = el("h3"); h1.appendChild(el("span", "grow", mb ? "Today · " + prettyDate(dateOf(mb)) : "Today"));
+    if (mb && safeUrl(mb.url)){ var a1 = el("a", "btn sm ghost", "Full brief"); a1.href = mb.url; a1.target = "_blank"; a1.rel = "noopener"; h1.appendChild(a1); }
+    c1.appendChild(h1);
+    if (mb){
+      if (String(dateOf(mb)).slice(0, 10) !== today()) c1.appendChild(el("div", "sbx3-small", "Latest brief is from " + prettyDate(dateOf(mb)) + "."));
+      c1.appendChild(el("div", "sbx3-frog", "🐸 " + (mb.Frog || "No Frog set")));
+      if (mb["Top 3"]) c1.appendChild(el("div", "sbx3-pre", mb["Top 3"]));
+      if (mb.Summary) c1.appendChild(el("div", "sbx3-small", mb.Summary));
+    } else {
+      c1.appendChild(el("div", "sbx3-empty", "Your first Morning Brief lands at 6:10am. Your Frog and Top 3 will show here."));
+    }
+    sectionErr(c1, "runs");
+    body.appendChild(c1);
+
+    var weekAgo = new Date(); weekAgo.setDate(weekAgo.getDate() - 7); var wk = ymd(weekAgo);
+    var mins = 0, runsWk = 0;
+    state.runs.forEach(function(r){ var d = String(dateOf(r)).slice(0, 10); if (d && d >= wk){ runsWk++; mins += Number(r["Minutes Saved"]) || 0; } });
+    var st = el("div", "sbx3-stat");
+    [[visibleNeeds().length, "need you now"], [mins >= 60 ? (Math.floor(mins / 60) + "h " + (mins % 60) + "m") : (mins + "m"), "saved this week"], [runsWk, "agent runs, 7 days"]].forEach(function(x){
+      var d = el("div"); d.appendChild(el("b", "", x[0])); d.appendChild(el("span", "", x[1])); st.appendChild(d);
+    });
+    body.appendChild(st);
+
+    var c2 = el("div", "sbx3-card");
+    var h2 = el("h3"); h2.appendChild(el("span", "grow", "What needs you")); c2.appendChild(h2);
+    var list = visibleNeeds();
+    if (!list.length && !errs.needs) c2.appendChild(el("div", "sbx3-empty", "Nothing needs you. Go do the Frog."));
+    list.forEach(function(r){
+      var it = el("div", "sbx3-item"), m = el("div", "m");
+      m.appendChild(el("div", "t", r.Item || "Untitled"));
+      if (r.Why) m.appendChild(el("div", "w", r.Why));
+      var tags = el("div", "sbx3-tags");
+      if (r.Type) tags.appendChild(el("span", "sbx3-tag", r.Type));
+      if (r.Pillar) tags.appendChild(el("span", "sbx3-tag", r.Pillar));
+      if (r.Agent && r.Agent !== "Me") tags.appendChild(el("span", "sbx3-tag", r.Agent));
+      var du = String(dueOf(r)).slice(0, 10);
+      if (du) tags.appendChild(el("span", "sbx3-tag" + (du < today() ? " due" : ""), du < today() ? "Overdue · " + prettyDate(du) : "Due " + prettyDate(du)));
+      m.appendChild(tags); it.appendChild(m);
+      var acts = el("div", "sbx3-acts");
+      acts.appendChild(btn("Done", "primary", function(){ act(r, {Status: "Done"}, "Cleared"); }));
+      acts.appendChild(btn("Tomorrow", "", function(){ act(r, {"date:Due:start": tomorrow(), "date:Due:is_datetime": 0}, "Moved to tomorrow"); }));
+      var lk = safeUrl(r.Link) || safeUrl(r.url);
+      if (lk){ var a = el("a", "btn sm ghost", "Open"); a.href = lk; a.target = "_blank"; a.rel = "noopener"; acts.appendChild(a); }
+      it.appendChild(acts); c2.appendChild(it);
+    });
+    var later = laterNeeds().length;
+    if (later) c2.appendChild(el("div", "sbx3-small", later + " more scheduled for later."));
+    sectionErr(c2, "needs");
+    var cap = el("form", "sbx3-cap");
+    var inp = el("input", "field"); inp.placeholder = "Capture something…"; inp.setAttribute("aria-label", "Capture an item to Needs You"); inp.maxLength = 200;
+    var add = el("button", "btn sm primary", "Add"); add.type = "submit";
+    cap.appendChild(inp); cap.appendChild(add);
+    var capErr = el("div", "sbx3-err"); capErr.style.display = "none";
+    inp.addEventListener("input", function(){ capErr.style.display = "none"; });
+    cap.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var v = inp.value.trim();
+      if (!v){ capErr.textContent = "Type something to capture first."; capErr.style.display = "flex"; inp.focus(); return; }
+      add.disabled = true;
+      mcp.callTool("Notion", "notion-create-pages", {parent: {type: "data_source_id", data_source_id: NEEDS_ID}, allow_async: false,
+        pages: [{properties: {Item: v, Status: "Open", Type: "Do", Source: "Manual", Agent: "Me"}}]}, {cache: false})
+        .then(function(){ inp.value = ""; toast("Captured to Needs You"); load(); })
+        .catch(function(e){ capErr.textContent = errText(e) + (e && (e.code === "server_unavailable" || e.code === "upstream_error") ? " Check Notion before adding it again." : ""); capErr.style.display = "flex"; })
+        .then(function(){ add.disabled = false; });
+    });
+    c2.appendChild(cap); c2.appendChild(capErr);
+    body.appendChild(c2);
+
+    var c3 = el("div", "sbx3-card");
+    c3.appendChild(el("h3", "", "Memory gate · facts waiting for you"));
+    if (!state.gate.length && !errs.gate) c3.appendChild(el("div", "sbx3-empty", "No facts waiting. Agents only remember what you approve."));
+    state.gate.forEach(function(r){
+      var it = el("div", "sbx3-item"), m = el("div", "m");
+      m.appendChild(el("div", "t", r.Fact || "Untitled"));
+      if (r.Evidence) m.appendChild(el("div", "w", "Seen in: " + r.Evidence));
+      it.appendChild(m);
+      var acts = el("div", "sbx3-acts");
+      acts.appendChild(btn("Approve", "primary", function(){ act(r, {Status: "Approved"}, "Approved: agents will remember this", "gate"); }));
+      acts.appendChild(btn("Reject", "", function(){ act(r, {Status: "Rejected"}, "Rejected", "gate"); }));
+      it.appendChild(acts); c3.appendChild(it);
+    });
+    sectionErr(c3, "gate");
+    body.appendChild(c3);
+
+    var c4 = el("div", "sbx3-card");
+    c4.appendChild(el("h3", "", "Agents"));
+    AGENTS.forEach(function(a){
+      var r = latest(a.name), row = el("div", "sbx3-agent");
+      var d = el("span", "sbx3-dot"); d.dataset.s = !r ? "" : r.Status === "OK" ? "ok" : r.Status === "Partial" ? "warn" : "err";
+      row.appendChild(d); row.appendChild(el("span", "grow", a.name));
+      row.appendChild(el("span", "sbx3-small", r ? (r.Status || "?") + " · " + prettyDate(dateOf(r)) : "No runs yet · " + a.next));
+      c4.appendChild(row);
+    });
+    body.appendChild(c4);
+  }
+
+  function act(r, props, msg, key){
+    key = key || "needs";
+    var before = state[key].slice();
+    if (props.Status) state[key] = state[key].filter(function(x){ return x.url !== r.url; });
+    else Object.keys(props).forEach(function(k){ r[k] = props[k]; });
+    render();
+    updateProps(r.url, props).then(function(){ toast(msg); load(); })
+      .catch(function(e){ state[key] = before; render(); toast(errText(e)); });
+  }
+
+  function setOpen(v){
+    isOpen = v; panel.classList.toggle("open", v); panel.setAttribute("aria-hidden", v ? "false" : "true"); fab.setAttribute("aria-expanded", v ? "true" : "false");
+    if (v){ render(); if (!lastAt || Date.now() - lastAt > 60000) load(); setTimeout(function(){ $("sbx3-x").focus(); }, 50); }
+    else fab.focus();
+  }
+  fab.addEventListener("click", function(){ setOpen(!isOpen); });
+  $("sbx3-x").addEventListener("click", function(){ setOpen(false); });
+  $("sbx3-ref").addEventListener("click", function(){ load(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && isOpen){ setOpen(false); }
+    if (e.altKey && (e.key === "b" || e.key === "B" || e.code === "KeyB")){ e.preventDefault(); setOpen(!isOpen); }
+  });
+  setInterval(function(){ if (mcp && !document.hidden && Date.now() - lastAt > 5 * 60000) load(); }, 60000);
+
+  (function boot(){
+    if (!(window.claude && typeof window.claude.use === "function")){ mcpDone = true; renderHead(); return; }
+    window.claude.use("mcp").then(function(m){ mcp = m; }).catch(function(){ mcp = null; }).then(function(){ mcpDone = true; renderHead(); if (mcp) load(); });
+  })();
+})();
+</script>
