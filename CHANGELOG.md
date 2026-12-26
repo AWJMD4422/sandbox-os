@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-26: v3.1.1
+- Brain now spots when two Notion accounts are connected to Claude (selection_required) and explains how to pick the Outlook one, instead of showing "not connected"
+
 ## 2026-12-26: v3.1
 - Brain opens as a full-screen web view: the Brain sits in the middle, your 5 pillars and Inbox form a ring around it with what-needs-you dots, and the agents orbit with live status rings
 - Added Web and Focus layouts, filtering by pillar or agent, and capture into the selected pillar

@@ -142,6 +142,7 @@
     approval: {dot: "warn", label: "Notion needs your OK"},
     off: {dot: "err", label: "Notion off for this page"},
     missing: {dot: "err", label: "Notion not connected"},
+    choose: {dot: "warn", label: "Pick a Notion account"},
     reauth: {dot: "err", label: "Reconnect Notion"},
     noview: {dot: "err", label: "Connectors unavailable here"},
     down: {dot: "warn", label: "Notion not answering"}
@@ -150,7 +151,8 @@
     var c = e && e.code;
     if (c === "approval_required" || c === "consent_required") return "approval";
     if (c === "not_in_manifest" || c === "blocked_by_policy") return "off";
-    if (c === "server_not_connected" || c === "server_not_found" || c === "selection_required") return "missing";
+    if (c === "selection_required") return "choose";
+    if (c === "server_not_connected" || c === "server_not_found") return "missing";
     if (c === "needs_reauth") return "reauth";
     if (c === "not_granted" || c === "capability_disabled" || c === "capability_removed") return "noview";
     return "down";
@@ -161,6 +163,7 @@
     var s = connFrom(e);
     if (s === "approval") return "Tap Connect Notion and choose Allow.";
     if (s === "off") return "Notion is turned off for this page.";
+    if (s === "choose") return "Two Notion accounts are connected. Pick the Outlook one for this page.";
     if (s === "missing") return "Notion isn't connected to your claude.ai account here.";
     if (s === "reauth") return "Reconnect Notion in claude.ai Settings → Connectors.";
     if (s === "noview") return "This view can't use connectors. Open Sandbox in the normal viewer.";
@@ -326,6 +329,7 @@
     c.appendChild(el("h3", "", "Notion isn't linked to this page yet"));
     c.appendChild(el("div", "sbx3-small", "The Brain reads three databases on your Sandbox Brain page in Notion (inside LifeOS 2.0), through the Notion connector on your claude.ai account."));
     var ol = el("ol");
+    if (conn.state === "choose") return chooseCard();
     var steps = conn.state === "noview" ? ["Open Sandbox in the normal viewer (button below).", "Open the Brain and tap Connect Notion.", "Choose Allow when claude.ai asks."]
       : conn.state === "missing" ? ["In claude.ai, open Settings → Connectors and connect Notion with the workspace that has LifeOS.", "Come back here and tap Connect Notion."]
       : conn.state === "reauth" ? ["In claude.ai, open Settings → Connectors and reconnect Notion.", "Come back here and tap Connect Notion."]
@@ -339,6 +343,22 @@
     if (conn.state !== "live") row.appendChild(link("Open normal viewer", V3_URL));
     c.appendChild(row);
     if (conn.code) c.appendChild(el("div", "sbx3-code", "status: " + conn.code));
+    return c;
+  }
+
+  function chooseCard(){
+    var c = el("div", "sbx3-card sbx3-conn");
+    c.appendChild(el("h3", "", "Two Notion accounts are connected to Claude"));
+    c.appendChild(el("div", "sbx3-small", "Your Brain lives in the Notion account for adamwduffy44@outlook.com. You also connected the Gmail account, so Claude doesn't know which one this page should use. Logging in to notion.com doesn't change this; the choice is made in Claude."));
+    var ol = el("ol");
+    ["Fastest: in Claude's connector settings, disconnect the second Notion (the Gmail one, labelled Notion Adam).", "Come back and tap Retry. If Claude asks which Notion to use, pick the Outlook one."].forEach(function(s){ ol.appendChild(el("li", "", s)); });
+    c.appendChild(ol);
+    var row = el("div", "sbx3-cap");
+    var b = btn("Retry", "primary", function(){ b.disabled = true; load().then(function(){ b.disabled = false; }); });
+    row.appendChild(b);
+    row.appendChild(link("Open connector settings", "https://claude.ai/customize/connectors"));
+    c.appendChild(row);
+    c.appendChild(el("div", "sbx3-code", "status: " + (conn.code || "selection_required")));
     return c;
   }
 
@@ -509,7 +529,7 @@
         var s = lt && lt.servers && lt.servers.filter(function(x){ return x.server === "Notion"; })[0];
         if (lt && !s){ conn = {state: "missing", code: "notion_not_listed"}; render(); return; }
         if (s && s.authStatus === "needs_reauth"){ conn = {state: "reauth", code: "needs_reauth"}; render(); return; }
-        if (s && (!s.tools || !s.tools.length)){ conn = {state: "missing", code: "notion_no_tools"}; render(); return; }
+        if (s && (!s.tools || !s.tools.length)){ conn = {state: "choose", code: "selection_required"}; render(); return; }
         load();
       }).catch(function(){ load(); });
     });
