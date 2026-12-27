@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26: v3.7
+- JARVIS-style HUD for all of Sandbox OS: dark navy with cyan glow, an arc-reactor Brain core, rotating HUD rings, tick marks and a radar sweep, corner-bracket panels, monospace labels and a live clock
+- Bigger text everywhere (about 17% larger; body text 16px)
+- Phone layout: shorter header, bigger web labels, Brain button shortened so it doesn't cover the canvas setup buttons
+
 ## 2026-12-26: v3.5
 - Added Image Studio (header button and Tools card): describe an image, Claude writes a detailed prompt, then Copy + open in Google Gemini (best quality), Bing Image Creator (high volume) or Perchance (unlimited, no login). Pages can't call outside image APIs or show remote images, so generation happens in those sites and you add the result to the canvas with Add → Image
 - Declared the sample capability for prompt writing

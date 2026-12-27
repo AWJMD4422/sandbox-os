@@ -40,3 +40,4 @@ Progress is tracked here. Check items off as they ship and add a line to CHANGEL
 - [ ] Always-on box (Mac mini or Raspberry Pi) for the Ulanzi pixel clock
 - [x] Brain web view (FounderOS-style orbit: Brain in the middle, pillars around it, agents orbiting)
 - [x] Brain is the home page; the Sandbox canvas is a tool inside it
+- [x] v3.7: JARVIS HUD look, larger text, phone layout fixes (2026-12-26)
