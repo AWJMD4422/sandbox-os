@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26: test runs
+- Ran both agents on demand. Both finished OK and wrote to Agent Runs, Needs You and Memory Gate
+- Found: when both run at the same moment, they can each add the same Needs You item (closed the duplicate). They won't overlap on their normal schedules
+- Found: run-specific notes passed to a test run (such as a TEST title prefix) are ignored, so the test rows were renamed by hand
+
 ## 2026-12-26: v3.2
 - Fixed the Brain's `tool_error`: Notion's plan caps SQL and rows-mode queries (shared by every app), and the panel's reads had used them up. The Brain now reads saved database views, which have no such cap, and filters the rows itself
 - Auto-refresh now runs only while the Brain is open, every 15 minutes
