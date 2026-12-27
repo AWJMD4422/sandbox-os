@@ -1,4 +1,4 @@
-<!-- Sandbox v3 · Brain module (v3.3 web view, today's plate). Inserted at the end of the body in Sandbox v2's index.html. -->
+<!-- Sandbox v3 · Brain module (v3.4 Brain is home, canvas is a tool). Inserted at the end of the body in Sandbox v2's index.html. -->
 <style id="sbx3-css">
 #sbx3-fab{position:fixed;right:14px;bottom:66px;z-index:900;display:flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:var(--shadow-lg);font-weight:600;font-size:13.5px}
 #sbx3-fab:hover{filter:brightness(.98)}
@@ -7,6 +7,7 @@
 #sbx3-fab .n{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--danger);color:#fff;font-size:11.5px;display:inline-flex;align-items:center;justify-content:center}
 #sbx3-fab .n[data-zero="1"]{background:var(--green)}
 #sbx3{position:fixed;inset:0;z-index:950;background:var(--bg);display:none;flex-direction:column}
+#sbx3-fab[hidden]{display:none}
 #sbx3.open{display:flex}
 #sbx3 a.btn{color:var(--ink);text-decoration:none}
 .sbx3-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--side);flex-wrap:wrap}
@@ -77,20 +78,20 @@
 @keyframes sbx3flow{to{stroke-dashoffset:-24}}
 @keyframes sbx3pulse{0%,100%{opacity:.1}50%{opacity:.22}}
 </style>
-<button id="sbx3-fab" type="button" aria-controls="sbx3" aria-expanded="false" title="Open the Brain (Alt+B)">
+<button id="sbx3-fab" type="button" aria-controls="sbx3" aria-expanded="true" title="Back to the Brain (Alt+B)" hidden>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="2 3"/><circle cx="19" cy="7" r="1.6" fill="currentColor"/><circle cx="5" cy="16" r="1.6" fill="currentColor"/></svg>
-  <span>Brain</span><span class="n" id="sbx3-n" data-zero="1">0</span>
+  <span>Back to Brain</span><span class="n" id="sbx3-n" data-zero="1">0</span>
 </button>
-<div id="sbx3" role="dialog" aria-modal="true" aria-label="Brain">
+<div id="sbx3" class="open" role="main" aria-label="Sandbox OS home: the Brain">
   <div class="sbx3-head">
-    <h2>Brain</h2>
+    <h2>Sandbox OS</h2>
+    <span class="sbx3-seg" role="group" aria-label="Go to"><button type="button" id="sbx3-gobrain" aria-pressed="true">Brain</button><button type="button" id="sbx3-gocanvas" aria-pressed="false">Sandbox canvas</button></span>
     <span class="sbx3-chip"><span class="sbx3-dot" id="sbx3-dot"></span><span id="sbx3-chipt">Connecting…</span></span>
     <span class="sbx3-small" id="sbx3-fresh"></span>
     <span class="grow"></span>
     <span class="sbx3-seg" role="group" aria-label="Layout"><button type="button" id="sbx3-mweb" aria-pressed="true">Web</button><button type="button" id="sbx3-mfocus" aria-pressed="false">Focus</button></span>
     <button class="btn sm ghost" id="sbx3-ref" type="button">Refresh</button>
     <a class="btn sm ghost" href="https://app.notion.com/p/4423908d4aab81acbacaf7740cf8b843" target="_blank" rel="noopener">Notion</a>
-    <button class="ic" id="sbx3-x" type="button" aria-label="Close the Brain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="sbx3-main">
     <div class="sbx3-web" id="sbx3-web"></div>
@@ -125,7 +126,7 @@
   ];
   function agentLabel(n){ for (var i = 0; i < AGENTS.length; i++) if (AGENTS[i].name === n) return AGENTS[i].label; return n; }
   var SVGNS = "http://www.w3.org/2000/svg";
-  var mcp = null, mcpDone = false, isOpen = false, busy = false, lastAt = 0, loadedOnce = false;
+  var mcp = null, mcpDone = false, isOpen = true, busy = false, lastAt = 0, loadedOnce = false;
   var state = {needs: [], gate: [], runs: [], tasks: []}, errs = {}, conn = {state: "connecting", code: ""};
   var selPillar = null, selAgent = null, hlItem = null;
   var $ = function(id){ return document.getElementById(id); };
@@ -575,7 +576,27 @@
     if (selAgent) side.appendChild(agentCard(selAgent));
     else if (!selPillar) todayCards();
     side.appendChild(needsCard());
-    if (!selPillar && !selAgent) side.appendChild(gateCard());
+    if (!selPillar && !selAgent){ side.appendChild(gateCard()); side.appendChild(toolsCard()); }
+  }
+
+  function toolsCard(){
+    var c = el("div", "sbx3-card");
+    c.appendChild(el("h3", "", "Tools"));
+    var tools = [
+      ["Sandbox canvas", "Boards, folders, goals and notes", null],
+      ["Notion Brain", "Needs You, Memory Gate, Agent Runs", "https://app.notion.com/p/4423908d4aab81acbacaf7740cf8b843"],
+      ["User guide", "How everything works, step by step", "https://claude.ai/artifact/8Ur4HqtrCe2Sg16KnhXi9U"],
+      ["Demo", "Step through a day on autopilot", "https://claude.ai/artifact/Tr7Zwr9EjwDMusaAi5t8Z1"],
+      ["GitHub", "Code and build progress", "https://github.com/AWJMD4422/sandbox-os"]
+    ];
+    tools.forEach(function(t, i){
+      var it = el("div", "sbx3-item" + (i === 0 ? " first" : "")), m = el("div", "m");
+      m.appendChild(el("div", "t", t[0])); m.appendChild(el("div", "w", t[1])); it.appendChild(m);
+      var acts = el("div", "sbx3-acts");
+      if (t[2]) acts.appendChild(link("Open", t[2])); else acts.appendChild(btn("Open", "primary", function(){ setOpen(false); }));
+      it.appendChild(acts); c.appendChild(it);
+    });
+    return c;
   }
 
   function act(r, props, msg, key){
@@ -592,22 +613,25 @@
   function render(){ renderHead(); if (!isOpen) return; renderWeb(); renderSide(); }
 
   function setMode(focus){ panel.classList.toggle("focus", focus); $("sbx3-mweb").setAttribute("aria-pressed", focus ? "false" : "true"); $("sbx3-mfocus").setAttribute("aria-pressed", focus ? "true" : "false"); try { localStorage.setItem("sbx3:mode", focus ? "focus" : "web"); } catch (e) {} }
-  function setOpen(v){
-    isOpen = v; panel.classList.toggle("open", v); fab.setAttribute("aria-expanded", v ? "true" : "false");
-    if (v){ render(); if (!lastAt || Date.now() - lastAt > 120000) load(); setTimeout(function(){ $("sbx3-x").focus(); }, 50); }
-    else fab.focus();
+  function setOpen(v, quiet){
+    isOpen = v; panel.classList.toggle("open", v); fab.hidden = v; fab.setAttribute("aria-expanded", v ? "true" : "false");
+    $("sbx3-gobrain").setAttribute("aria-pressed", v ? "true" : "false"); $("sbx3-gocanvas").setAttribute("aria-pressed", v ? "false" : "true");
+    if (v){ render(); if (mcp && (!lastAt || Date.now() - lastAt > 120000)) load(); if (!quiet) setTimeout(function(){ $("sbx3-gobrain").focus(); }, 50); }
+    else if (!quiet) fab.focus();
   }
-  fab.addEventListener("click", function(){ setOpen(!isOpen); });
-  $("sbx3-x").addEventListener("click", function(){ setOpen(false); });
+  fab.addEventListener("click", function(){ setOpen(true); });
+  $("sbx3-gobrain").addEventListener("click", function(){ setOpen(true); });
+  $("sbx3-gocanvas").addEventListener("click", function(){ setOpen(false); });
   $("sbx3-ref").addEventListener("click", function(){ load(); });
   $("sbx3-mweb").addEventListener("click", function(){ setMode(false); });
   $("sbx3-mfocus").addEventListener("click", function(){ setMode(true); });
   try { if (localStorage.getItem("sbx3:mode") === "focus") setMode(true); } catch (e) {}
   document.addEventListener("keydown", function(e){
-    if (e.key === "Escape" && isOpen){ setOpen(false); }
     if (e.altKey && (e.key === "b" || e.key === "B" || e.code === "KeyB")){ e.preventDefault(); setOpen(!isOpen); }
   });
   setInterval(function(){ if (mcp && isOpen && conn.state === "live" && !document.hidden && Date.now() - lastAt > 15 * 60000) load(); }, 60000);
+
+  setOpen(true, true);
 
   (function boot(){
     if (!(window.claude && typeof window.claude.use === "function")){ mcpDone = true; conn = {state: "noview", code: "no_runtime"}; renderHead(); return; }

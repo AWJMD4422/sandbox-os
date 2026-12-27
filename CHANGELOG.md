@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-26: v3.4
+- The Brain is now the home page and opens on load. The Sandbox canvas is a tool you open from the header switch or the Tools card, and Back to Brain (Alt+B) returns
+- Renamed the artifact Sandbox OS. Added a Tools card: canvas, Notion Brain, guide, demo, GitHub
+
 ## 2026-12-26: v3.3 autopilot
 - Agents may now plan LifeOS Tasks (create, restage, re-date), with every change tagged Auto. They never delete. Goals, projects and habits stay read-only. Approved by Mr. Duffy
 - Morning Plate (6:10am) serves Frog + Top 3 straight into Today

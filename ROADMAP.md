@@ -39,4 +39,4 @@ Progress is tracked here. Check items off as they ship and add a line to CHANGEL
 - [ ] Pillar Coach agent (nudges on At Risk goals)
 - [ ] Always-on box (Mac mini or Raspberry Pi) for the Ulanzi pixel clock
 - [x] Brain web view (FounderOS-style orbit: Brain in the middle, pillars around it, agents orbiting)
-- [ ] Brain panel as a canvas widget you can place on any board
+- [x] Brain is the home page; the Sandbox canvas is a tool inside it
