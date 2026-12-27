@@ -1,4 +1,4 @@
-<!-- Sandbox v3 · Brain module (v3.2 web view, view-mode reads). Inserted at the end of the body in Sandbox v2's index.html. -->
+<!-- Sandbox v3 · Brain module (v3.3 web view, today's plate). Inserted at the end of the body in Sandbox v2's index.html. -->
 <style id="sbx3-css">
 #sbx3-fab{position:fixed;right:14px;bottom:66px;z-index:900;display:flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:var(--shadow-lg);font-weight:600;font-size:13.5px}
 #sbx3-fab:hover{filter:brightness(.98)}
@@ -109,7 +109,8 @@
   var VIEWS = {
     needs: "view://4423908d-4aab-8129-839a-000c609241ea",
     gate:  "view://4423908d-4aab-8154-b420-000cf27b935a",
-    runs:  "view://4423908d-4aab-81e7-93d1-000ca061cb16"
+    runs:  "view://4423908d-4aab-81e7-93d1-000ca061cb16",
+    tasks: "view://8803295f-894a-413a-8c86-481598f5797f"
   };
   var NEEDS_ID = "4423908d-4aab-81ba-9a2f-000b386ffc2c";
   var V3_URL = "https://claude.ai/artifact/4fZuX5KYvQYpahvWCWrSqd";
@@ -118,13 +119,14 @@
     {name: "People", color: "#D4537E"}, {name: "Mind", color: "#7F77DD"}, {name: "Inbox", color: "#8A8F98"}
   ];
   var AGENTS = [
-    {name: "Morning Brief", icon: "☀", next: "Runs daily at 6:10am", live: true},
-    {name: "Weekly Review", icon: "↻", next: "Runs Sundays at 5:40pm", live: true},
-    {name: "Inbox Triage", icon: "✉", next: "Coming later", live: false}
+    {name: "Morning Brief", label: "Morning Plate", icon: "☀", next: "Runs daily at 6:10am", live: true},
+    {name: "Evening Shutdown", label: "Evening Shutdown", icon: "☾", next: "Runs daily at 8:40pm", live: true},
+    {name: "Weekly Review", label: "Sunday Planner", icon: "↻", next: "Runs Sundays at 5:40pm", live: true}
   ];
+  function agentLabel(n){ for (var i = 0; i < AGENTS.length; i++) if (AGENTS[i].name === n) return AGENTS[i].label; return n; }
   var SVGNS = "http://www.w3.org/2000/svg";
   var mcp = null, mcpDone = false, isOpen = false, busy = false, lastAt = 0, loadedOnce = false;
-  var state = {needs: [], gate: [], runs: []}, errs = {}, conn = {state: "connecting", code: ""};
+  var state = {needs: [], gate: [], runs: [], tasks: []}, errs = {}, conn = {state: "connecting", code: ""};
   var selPillar = null, selAgent = null, hlItem = null;
   var $ = function(id){ return document.getElementById(id); };
   var fab = $("sbx3-fab"), panel = $("sbx3"), side = $("sbx3-side"), web = $("sbx3-web");
@@ -197,6 +199,20 @@
   function viewRows(k){
     return mcp.callTool("Notion", "notion-query-data-sources", {data: {mode: "view", view_url: VIEWS[k], page_size: 100}}, {cache: false}).then(rowsOf);
   }
+  function payloadOf(res){ var p = res && res.payload; if (typeof p === "string"){ try { p = JSON.parse(p); } catch (e) {} } return p || {}; }
+  function allViewRows(k, pages){
+    var out = [];
+    function step(cursor, left){
+      var data = {mode: "view", view_url: VIEWS[k], page_size: 100}; if (cursor) data.start_cursor = cursor;
+      return mcp.callTool("Notion", "notion-query-data-sources", {data: data}, {cache: false}).then(function(res){
+        var p = payloadOf(res); out = out.concat(Array.isArray(p.results) ? p.results : rowsOf(res));
+        if (p.has_more && p.next_cursor && left > 1) return step(p.next_cursor, left - 1);
+        return out;
+      });
+    }
+    return step(null, pages || 3);
+  }
+  function yes(v){ return v === true || v === "__YES__" || v === "Yes" || v === "true"; }
   function limitHit(e){ var m = String((e && e.message) || "") + JSON.stringify((e && e.result) || ""); return /usage_limit|usage limit|allowance/i.test(m); }
   function updateProps(url, props){
     return mcp.callTool("Notion", "notion-update-page", {page_id: url, command: "update_properties", properties: props}, {cache: false});
@@ -209,9 +225,10 @@
     var jobs = {
       needs: function(){ return viewRows("needs").then(function(rows){ return rows.filter(function(r){ return r.Status === "Open"; }).sort(function(a, b){ var x = String(dueOf(a) || "9999"), y = String(dueOf(b) || "9999"); return x < y ? -1 : x > y ? 1 : 0; }); }); },
       gate:  function(){ return viewRows("gate"); },
+      tasks: function(){ return allViewRows("tasks", 3).then(function(rows){ return rows.filter(function(r){ return !yes(r.Done); }); }); },
       runs:  function(){ return viewRows("runs").then(function(rows){ return rows.sort(function(a, b){ var x = String(dateOf(a) || a.Created || ""), y = String(dateOf(b) || b.Created || ""); return x < y ? 1 : x > y ? -1 : 0; }); }); }
     };
-    var keys = ["needs", "gate", "runs"];
+    var keys = ["needs", "gate", "runs", "tasks"];
     return Promise.all(keys.map(function(k){
       return jobs[k]().then(function(rows){ state[k] = rows; delete errs[k]; return null; })
         .catch(function(e){ errs[k] = e || {code: "upstream_error"}; if (connFrom(e) !== "down") state[k] = []; return errs[k]; });
@@ -273,14 +290,14 @@
       var a = (-60 + i * 120) * Math.PI / 180, x = CX + R2 * Math.cos(a), y = CY + R2 * Math.sin(a);
       var r = latest(ag.name);
       orbit.appendChild(sv("line", {x1: x, y1: y, x2: CX, y2: CY, "class": ag.live ? "flow" : "spoke", opacity: ag.live ? (r ? .75 : .4) : .4}));
-      var g = sv("g", {"class": "node" + (selAgent === ag.name ? " sel" : ""), tabindex: "0", role: "button", "aria-label": ag.name + " agent"});
+      var g = sv("g", {"class": "node" + (selAgent === ag.name ? " sel" : ""), tabindex: "0", role: "button", "aria-label": ag.label + " agent"});
       var cg = sv("g", {"class": "counter"});
       cg.appendChild(sv("circle", {cx: x, cy: y, r: 30, "class": "body", fill: "var(--surface)", stroke: !r ? "var(--line2)" : r.Status === "OK" ? "var(--green)" : r.Status === "Partial" ? "#E0A800" : "var(--danger)", "stroke-width": 2.5, opacity: ag.live ? 1 : .55}));
       cg.appendChild(sv("text", {x: x, y: y + 6, "text-anchor": "middle", "font-size": 18}, ag.icon));
-      cg.appendChild(sv("text", {x: x, y: y + 48, "text-anchor": "middle", "font-size": 12.5, "font-weight": 600}, ag.name));
+      cg.appendChild(sv("text", {x: x, y: y + 48, "text-anchor": "middle", "font-size": 12.5, "font-weight": 600}, ag.label));
       cg.appendChild(sv("text", {x: x, y: y + 63, "text-anchor": "middle", "font-size": 11, "class": "mut"}, r ? (r.Status || "?") + " · " + prettyDate(dateOf(r)) : ag.next));
       g.appendChild(cg);
-      g.appendChild(sv("title", {}, ag.name + (r ? ": last run " + (r.Status || "?") : ": " + ag.next)));
+      g.appendChild(sv("title", {}, ag.label + (r ? ": last run " + (r.Status || "?") : ": " + ag.next)));
       on(g, function(){ selAgent = selAgent === ag.name ? null : ag.name; selPillar = null; hlItem = null; render(); });
       orbit.appendChild(g);
     });
@@ -400,11 +417,66 @@
       var d = el("div"); d.appendChild(el("b", "", x[0])); d.appendChild(el("span", "", x[1])); st.appendChild(d);
     });
     side.appendChild(st);
+    side.appendChild(plateCard());
+  }
+
+  var PRI = {"P1 Frog": 0, "P2": 1, "P3": 2};
+  function doOf(r){ return String(r["date:Do Date:start"] || (r["Do Date"] && (r["Do Date"].start || r["Do Date"])) || "").slice(0, 10); }
+  function rankTask(a, b){ var fa = yes(a.Frog) ? 0 : 1, fb = yes(b.Frog) ? 0 : 1; if (fa !== fb) return fa - fb; var pa = PRI[a.Priority] != null ? PRI[a.Priority] : 3, pb = PRI[b.Priority] != null ? PRI[b.Priority] : 3; return pa - pb; }
+  function plate(){ var t = today(); return state.tasks.filter(function(r){ var d = doOf(r); return (r.Stage === "Today" || r.Stage === "Doing") && (!d || d <= t); }).sort(rankTask); }
+  function swapCandidates(){ var t = today(), onPlate = plate().map(function(r){ return r.url; }); return state.tasks.filter(function(r){ var d = doOf(r); return r.Stage === "Next" && (!d || d <= t) && onPlate.indexOf(r.url) < 0 && !(Number(r.Rolled) >= 3); }).sort(rankTask); }
+
+  function plateCard(){
+    var c = el("div", "sbx3-card"), list = plate();
+    var h = el("h3"); h.appendChild(el("span", "grow", "Today's plate · " + list.length + " task" + (list.length === 1 ? "" : "s"))); c.appendChild(h);
+    if (errs.tasks){ sectionErr(c, "tasks"); return c; }
+    if (!list.length){ c.appendChild(el("div", "sbx3-empty", "Nothing on today's plate yet. The Morning Plate serves it at 6:10am.")); return c; }
+    list.forEach(function(r, i){
+      var it = el("div", "sbx3-item" + (i === 0 ? " first" : "")), m = el("div", "m");
+      var row = el("label"); row.style.display = "flex"; row.style.gap = "8px"; row.style.alignItems = "flex-start"; row.style.cursor = "pointer";
+      var cb = el("input"); cb.type = "checkbox"; cb.setAttribute("aria-label", "Mark done: " + (r.Task || "task")); cb.style.marginTop = "3px";
+      cb.addEventListener("change", function(){ if (cb.checked) actTask(r, {Done: "__YES__"}, "Done · nice"); });
+      row.appendChild(cb);
+      row.appendChild(el("span", "t", (yes(r.Frog) ? "🐸 " : "") + (r.Task || "Untitled")));
+      m.appendChild(row);
+      var tags = el("div", "sbx3-tags");
+      if (r.Priority) tags.appendChild(el("span", "sbx3-tag", r.Priority));
+      if (r["Est (min)"]) tags.appendChild(el("span", "sbx3-tag", r["Est (min)"] + " min"));
+      if (r.Context) tags.appendChild(el("span", "sbx3-tag", r.Context));
+      if (yes(r.Auto)) tags.appendChild(el("span", "sbx3-tag", "Auto"));
+      m.appendChild(tags); it.appendChild(m);
+      var acts = el("div", "sbx3-acts");
+      acts.appendChild(btn("Swap", "", function(){ swapTask(r); }));
+      if (safeUrl(r.url)) acts.appendChild(link("Open", r.url));
+      it.appendChild(acts); c.appendChild(it);
+    });
+    return c;
+  }
+  function actTask(r, props, msg){
+    var before = state.tasks.slice();
+    state.tasks = state.tasks.filter(function(x){ return x.url !== r.url; });
+    render();
+    updateProps(r.url, props).then(function(){ toast(msg); })
+      .catch(function(e){ state.tasks = before; render(); toast(errText(e)); });
+  }
+  function swapTask(r){
+    var next = swapCandidates()[0];
+    if (!next){ toast("Nothing in Next to swap in. Capture one or ask the planner."); return; }
+    var before = state.tasks.map(function(x){ return Object.assign({}, x); });
+    var out = state.tasks.filter(function(x){ return x.url === r.url; })[0], inn = state.tasks.filter(function(x){ return x.url === next.url; })[0];
+    if (out){ out.Stage = "Next"; out.Frog = "__NO__"; }
+    if (inn){ inn.Stage = "Today"; inn["date:Do Date:start"] = today(); }
+    render();
+    Promise.all([
+      updateProps(r.url, {Stage: "Next", Frog: "__NO__"}),
+      updateProps(next.url, {Stage: "Today", "date:Do Date:start": today(), "date:Do Date:is_datetime": 0})
+    ]).then(function(){ toast("Swapped in: " + short(next.Task, 40)); })
+      .catch(function(e){ state.tasks = before; render(); toast(errText(e)); load(); });
   }
 
   function agentCard(name){
     var c = el("div", "sbx3-card"), r = latest(name), meta = AGENTS.filter(function(a){ return a.name === name; })[0];
-    var h = el("h3"); h.appendChild(el("span", "grow", name)); if (r && safeUrl(r.url)) h.appendChild(link("Open run", r.url)); h.appendChild(btn("Back", "ghost", function(){ selAgent = null; render(); }));
+    var h = el("h3"); h.appendChild(el("span", "grow", agentLabel(name))); if (r && safeUrl(r.url)) h.appendChild(link("Open run", r.url)); h.appendChild(btn("Back", "ghost", function(){ selAgent = null; render(); }));
     c.appendChild(h);
     if (!r){ c.appendChild(el("div", "sbx3-empty", "No runs yet · " + meta.next)); return c; }
     c.appendChild(el("div", "sbx3-small", (r.Status || "?") + " · " + prettyDate(dateOf(r)) + (r["Minutes Saved"] ? " · saved ~" + r["Minutes Saved"] + " min" : "")));
@@ -433,7 +505,7 @@
       var tags = el("div", "sbx3-tags");
       if (r.Type) tags.appendChild(el("span", "sbx3-tag", r.Type));
       tags.appendChild(el("span", "sbx3-tag", pillarOf(r)));
-      if (r.Agent && r.Agent !== "Me") tags.appendChild(el("span", "sbx3-tag", r.Agent));
+      if (r.Agent && r.Agent !== "Me") tags.appendChild(el("span", "sbx3-tag", agentLabel(r.Agent)));
       var du = String(dueOf(r)).slice(0, 10);
       if (du) tags.appendChild(el("span", "sbx3-tag" + (du < today() ? " due" : ""), du < today() ? "Overdue · " + prettyDate(du) : "Due " + prettyDate(du)));
       m.appendChild(tags); it.appendChild(m);

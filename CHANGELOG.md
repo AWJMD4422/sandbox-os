@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-26: v3.3 autopilot
+- Agents may now plan LifeOS Tasks (create, restage, re-date), with every change tagged Auto. They never delete. Goals, projects and habits stay read-only. Approved by Mr. Duffy
+- Morning Plate (6:10am) serves Frog + Top 3 straight into Today
+- New Evening Shutdown (8:40pm) rolls unfinished work forward, captures action emails, and asks about tasks that slip 3 times
+- Sunday Planner (Sun 5:40pm) turns goals and keystone habits into next week's tasks
+- Brain: Today's plate card with Done and Swap, and agent labels renamed
+- Added docs/GUIDE.md, docs/demo.html, the guide in Claude Docs and the demo artifact
+
 ## 2026-12-26: test runs
 - Ran both agents on demand. Both finished OK and wrote to Agent Runs, Needs You and Memory Gate
 - Found: when both run at the same moment, they can each add the same Needs You item (closed the duplicate). They won't overlap on their normal schedules

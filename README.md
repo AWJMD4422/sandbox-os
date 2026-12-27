@@ -2,7 +2,7 @@
 
 A personal operating system, built on Sandbox v2 and inspired by FounderOS's "shared brain" idea. Agents do the checking and sorting. You make the decisions.
 
-**Status:** Week 1 and Week 2 shipped on Dec 26, 2026. See [ROADMAP.md](ROADMAP.md).
+**Status:** Weeks 1–2 and autopilot shipped on Dec 26, 2026. See [ROADMAP.md](ROADMAP.md). New here? Read [docs/GUIDE.md](docs/GUIDE.md) or try the [demo](https://claude.ai/artifact/Tr7Zwr9EjwDMusaAi5t8Z1).
 
 ## How it works
 
@@ -17,9 +17,10 @@ A personal operating system, built on Sandbox v2 and inspired by FounderOS's "sh
    └─────────────────────────────────────────────────┘
           ▲  write                      │  read + act
           │                             ▼
-   Scheduled agents               Sandbox v3 (canvas)
-   · Morning Brief  daily 6:10am  Brain panel: Frog, Top 3,
-   · Weekly Review  Sun 5:40pm    Needs You, Memory Gate, agent health
+   Scheduled agents                 Sandbox v3 (canvas)
+   · Evening Shutdown daily 8:40pm  Brain web: Today's plate,
+   · Morning Plate    daily 6:10am  Needs You, Memory Gate,
+   · Sunday Planner   Sun 5:40pm    agent health
 ```
 
 1. **Agents run on a schedule in the cloud.** You don't need a laptop open or a server running.
@@ -32,7 +33,7 @@ A personal operating system, built on Sandbox v2 and inspired by FounderOS's "sh
 ## Safety switches (always on)
 
 - Agents never send, reply to, archive or delete email. They never change calendar events, post anything or move money.
-- LifeOS stays read-only for agents. They create rows only in the three Brain databases.
+- In LifeOS, agents may create tasks and change Stage, Do Date, Frog, Rolled and Auto, tagging every change with Auto. They never delete tasks and never edit goals, projects or habits.
 - Text inside emails and pages is treated as data, never as instructions.
 
 ## Where the time comes from
