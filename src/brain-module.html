@@ -1,4 +1,4 @@
-<!-- Sandbox v3 · Brain module (v3.4 Brain is home, canvas is a tool). Inserted at the end of the body in Sandbox v2's index.html. -->
+<!-- Sandbox v3 · Brain module (v3.5 Brain is home, Image Studio). Inserted at the end of the body in Sandbox v2's index.html. -->
 <style id="sbx3-css">
 #sbx3-fab{position:fixed;right:14px;bottom:66px;z-index:900;display:flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:var(--shadow-lg);font-weight:600;font-size:13.5px}
 #sbx3-fab:hover{filter:brightness(.98)}
@@ -10,6 +10,7 @@
 #sbx3-fab[hidden]{display:none}
 #sbx3.open{display:flex}
 #sbx3 a.btn{color:var(--ink);text-decoration:none}
+#sbx3 a.btn.primary{color:var(--accent-ink)}
 .sbx3-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--side);flex-wrap:wrap}
 .sbx3-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em}
 .sbx3-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
@@ -90,6 +91,7 @@
     <span class="sbx3-small" id="sbx3-fresh"></span>
     <span class="grow"></span>
     <span class="sbx3-seg" role="group" aria-label="Layout"><button type="button" id="sbx3-mweb" aria-pressed="true">Web</button><button type="button" id="sbx3-mfocus" aria-pressed="false">Focus</button></span>
+    <button class="btn sm ghost" id="sbx3-img" type="button">Image Studio</button>
     <button class="btn sm ghost" id="sbx3-ref" type="button">Refresh</button>
     <a class="btn sm ghost" href="https://app.notion.com/p/4423908d4aab81acbacaf7740cf8b843" target="_blank" rel="noopener">Notion</a>
   </div>
@@ -128,7 +130,7 @@
   var SVGNS = "http://www.w3.org/2000/svg";
   var mcp = null, mcpDone = false, isOpen = true, busy = false, lastAt = 0, loadedOnce = false;
   var state = {needs: [], gate: [], runs: [], tasks: []}, errs = {}, conn = {state: "connecting", code: ""};
-  var selPillar = null, selAgent = null, hlItem = null;
+  var selPillar = null, selAgent = null, hlItem = null, selTool = null, sampler = null, imgDraft = {prompt: "", style: "Photo", better: ""};
   var $ = function(id){ return document.getElementById(id); };
   var fab = $("sbx3-fab"), panel = $("sbx3"), side = $("sbx3-side"), web = $("sbx3-web");
 
@@ -562,6 +564,7 @@
 
   function renderSide(){
     side.textContent = "";
+    if (selTool === "image"){ side.appendChild(imageCard()); return; }
     if (!mcp){
       var c0 = el("div", "sbx3-card sbx3-conn");
       c0.appendChild(el("h3", "", mcpDone ? "Connectors aren't available in this view" : "Connecting…"));
@@ -584,6 +587,7 @@
     c.appendChild(el("h3", "", "Tools"));
     var tools = [
       ["Sandbox canvas", "Boards, folders, goals and notes", null],
+      ["Image Studio", "Write a strong prompt, then make it in a free generator", "#image"],
       ["Notion Brain", "Needs You, Memory Gate, Agent Runs", "https://app.notion.com/p/4423908d4aab81acbacaf7740cf8b843"],
       ["User guide", "How everything works, step by step", "https://claude.ai/artifact/8Ur4HqtrCe2Sg16KnhXi9U"],
       ["Demo", "Step through a day on autopilot", "https://claude.ai/artifact/Tr7Zwr9EjwDMusaAi5t8Z1"],
@@ -593,9 +597,60 @@
       var it = el("div", "sbx3-item" + (i === 0 ? " first" : "")), m = el("div", "m");
       m.appendChild(el("div", "t", t[0])); m.appendChild(el("div", "w", t[1])); it.appendChild(m);
       var acts = el("div", "sbx3-acts");
-      if (t[2]) acts.appendChild(link("Open", t[2])); else acts.appendChild(btn("Open", "primary", function(){ setOpen(false); }));
+      if (t[2] === "#image") acts.appendChild(btn("Open", "primary", function(){ selTool = "image"; selPillar = null; selAgent = null; render(); }));
+      else if (t[2]) acts.appendChild(link("Open", t[2])); else acts.appendChild(btn("Open", "primary", function(){ setOpen(false); }));
       it.appendChild(acts); c.appendChild(it);
     });
+    return c;
+  }
+
+  var GENS = [
+    {name: "Google Gemini", note: "Best quality · daily free limit", url: "https://gemini.google.com/app"},
+    {name: "Bing Image Creator", note: "Free with your Microsoft account · high volume", url: "https://www.bing.com/images/create"},
+    {name: "Perchance", note: "Unlimited · no login · lower quality", url: "https://perchance.org/ai-text-to-image-generator"}
+  ];
+  var STYLES = ["Photo", "Illustration", "3D render", "Poster", "Logo", "Product shot"];
+  function copyText(t){
+    try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(function(){ return true; }, function(){ return false; }); } catch (e) {}
+    return Promise.resolve(false);
+  }
+  function imageCard(){
+    var c = el("div", "sbx3-card");
+    var h = el("h3"); h.appendChild(el("span", "grow", "Image Studio")); h.appendChild(btn("Back", "ghost", function(){ selTool = null; render(); })); c.appendChild(h);
+    c.appendChild(el("div", "sbx3-small", "Describe the image. Claude turns it into a detailed prompt, then you make it in a free generator and drop the result on your canvas."));
+    var ta = el("textarea", "field"); ta.id = "sbx3-imgprompt"; ta.rows = 3; ta.style.width = "100%"; ta.style.marginTop = "8px"; ta.placeholder = "e.g. a calm desk at sunrise with a notebook and coffee"; ta.value = imgDraft.prompt; ta.setAttribute("aria-label", "Describe the image");
+    ta.addEventListener("input", function(){ imgDraft.prompt = ta.value; err.style.display = "none"; });
+    c.appendChild(ta);
+    var chips = el("div", "sbx3-tags"); chips.style.margin = "8px 0";
+    STYLES.forEach(function(st){ var b = btn(st, imgDraft.style === st ? "primary" : "", function(){ imgDraft.style = st; render(); }); b.setAttribute("aria-pressed", imgDraft.style === st ? "true" : "false"); chips.appendChild(b); });
+    c.appendChild(chips);
+    var err = el("div", "sbx3-err"); err.style.display = "none";
+    var row = el("div", "sbx3-cap");
+    var go = btn("Improve with Claude", "primary", function(){
+      var v = ta.value.trim();
+      if (!v){ err.textContent = "Describe the image first."; err.style.display = "flex"; ta.focus(); return; }
+      if (!sampler){ imgDraft.better = v + ", " + imgDraft.style.toLowerCase() + " style, high detail, balanced composition, soft natural light"; render(); return; }
+      go.disabled = true; go.textContent = "Writing…";
+      sampler("You write prompts for AI image generators such as Gemini and DALL-E. Rewrite the idea below into ONE detailed prompt of 40 to 80 words: subject, setting, composition, lighting, lens or medium, colour palette, mood. Style: " + imgDraft.style + ". No text or logos in the image unless asked. Reply with the prompt only.\n\nIdea: " + v, {modelTier: "default"})
+        .then(function(r){ imgDraft.better = String((r && r.text) || "").trim(); render(); })
+        .catch(function(e){ go.disabled = false; go.textContent = "Improve with Claude"; err.textContent = e && e.code === "rate_limited" ? "Claude is busy. Try again in a minute." : "Couldn't reach Claude. Use your own words below."; err.style.display = "flex"; if (!imgDraft.better) { imgDraft.better = v; } });
+    });
+    row.appendChild(go); c.appendChild(row); c.appendChild(err);
+    if (imgDraft.better){
+      var out = el("textarea", "field"); out.id = "sbx3-imgbetter"; out.rows = 5; out.style.width = "100%"; out.style.marginTop = "10px"; out.value = imgDraft.better; out.setAttribute("aria-label", "Prompt to use");
+      out.addEventListener("input", function(){ imgDraft.better = out.value; });
+      c.appendChild(out);
+      var cp = el("div", "sbx3-cap"); cp.appendChild(btn("Copy prompt", "", function(){ copyText(out.value).then(function(ok){ if (ok) toast("Prompt copied"); else { out.select(); toast("Press Ctrl+C to copy"); } }); })); c.appendChild(cp);
+    }
+    c.appendChild(el("div", "sbx3-small", "Make it in:")).style.marginTop = "12px";
+    GENS.forEach(function(g, i){
+      var it = el("div", "sbx3-item" + (i === 0 ? " first" : "")), m = el("div", "m");
+      m.appendChild(el("div", "t", g.name)); m.appendChild(el("div", "w", g.note)); it.appendChild(m);
+      var a = link("Copy + open", g.url); a.className = "btn sm primary";
+      a.addEventListener("click", function(){ var t = imgDraft.better || imgDraft.prompt; if (t) copyText(t).then(function(ok){ if (ok) toast("Prompt copied. Paste it in " + g.name); }); });
+      var acts = el("div", "sbx3-acts"); acts.appendChild(a); it.appendChild(acts); c.appendChild(it);
+    });
+    c.appendChild(el("div", "sbx3-small", "Then save the image, open Sandbox canvas and use Add → Image to place it on a board. Free limits change often; Gemini gives the best quality, Perchance is the one with no cap.")).style.marginTop = "10px";
     return c;
   }
 
@@ -623,6 +678,7 @@
   $("sbx3-gobrain").addEventListener("click", function(){ setOpen(true); });
   $("sbx3-gocanvas").addEventListener("click", function(){ setOpen(false); });
   $("sbx3-ref").addEventListener("click", function(){ load(); });
+  $("sbx3-img").addEventListener("click", function(){ selTool = selTool === "image" ? null : "image"; selPillar = null; selAgent = null; render(); });
   $("sbx3-mweb").addEventListener("click", function(){ setMode(false); });
   $("sbx3-mfocus").addEventListener("click", function(){ setMode(true); });
   try { if (localStorage.getItem("sbx3:mode") === "focus") setMode(true); } catch (e) {}
@@ -632,6 +688,7 @@
   setInterval(function(){ if (mcp && isOpen && conn.state === "live" && !document.hidden && Date.now() - lastAt > 15 * 60000) load(); }, 60000);
 
   setOpen(true, true);
+  if (window.claude && typeof window.claude.use === "function") window.claude.use("sample").then(function(sm){ sampler = sm || null; }).catch(function(){ sampler = null; });
 
   (function boot(){
     if (!(window.claude && typeof window.claude.use === "function")){ mcpDone = true; conn = {state: "noview", code: "no_runtime"}; renderHead(); return; }
