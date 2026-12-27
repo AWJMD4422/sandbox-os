@@ -50,3 +50,8 @@ The full brief is in each Agent Runs row's page body.
 - Goals: `collection://649b2060-bc66-4986-8467-8f77999a164a`
 - Projects: `collection://b98089ed-8e80-4bbf-8113-f25b8e2f2717`
 - Habits: `collection://b4a4aebc-e3bc-4843-bbda-b4d7ad0cfba7`
+
+## Workspace layout (since 2026-12-26)
+- LifeOS 2.0 (top level): Databases page with Tasks, Goals, Projects, Habits, Areas; Sandbox Brain with Needs You, Memory Gate, Agent Runs
+- Misc (top level): personal records Sandbox does not read
+- Removed: LifeOS v1, Daily Log, Notes, People, Finances (in Notion trash until about Jan 25, 2027)

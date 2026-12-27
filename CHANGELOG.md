@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26: Notion clean-up
+- LifeOS 2.0 is now a top-level page; the old LifeOS v1 system (JARVIS, Reset, old Tasks/Projects/Goals, Habit Tracker, retired databases) went to Notion's trash
+- Trashed unused LifeOS 2.0 extras: Daily Log, Notes, People, Finances databases and the six dashboard pages (removes Tasks.Log Day, Goals.Finance, Areas.Notes)
+- Personal records (Journal, Therapy, Reading, Work, Nuvei Questions, Workout Program) moved to a top-level Misc page
+- Copied Fixie Mark 1 and Loan Consolidation/Plan into LifeOS 2.0 Projects; removed the 2 TEST agent runs and a duplicate Needs You item
+
 ## 2026-12-26: v3.7
 - JARVIS-style HUD for all of Sandbox OS: dark navy with cyan glow, an arc-reactor Brain core, rotating HUD rings, tick marks and a radar sweep, corner-bracket panels, monospace labels and a live clock
 - Bigger text everywhere (about 17% larger; body text 16px)
